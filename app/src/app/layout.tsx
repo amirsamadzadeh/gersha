@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Vazirmatn } from "next/font/google";
+import { Navbar } from "./components/layout/Navbar"
 import "./globals.css";
 
 const vazirmatn = Vazirmatn({
@@ -18,6 +19,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="fa" dir="rtl" className={vazirmatn.variable}>
       <body className="font-sans bg-canvas text-ink antialiased">
+        <Navbar />
         {children}
       </body>
     </html>
