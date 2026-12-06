@@ -39,7 +39,7 @@ const categories: Category[] = [
   },
 ];
 
-export function ProductCategories() {
+export const ProductCategories = () => {
   return (
     <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-6 mt-10">
       {/* caption */}
