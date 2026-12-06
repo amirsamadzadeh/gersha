@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* فونت‌های تعریف‌شده توسط Stitch */
   --font-sans: var(--font-vazirmatn), system-ui, sans-serif;
   --font-display: var(--font-vazirmatn), system-ui, sans-serif;
   --font-headline: var(--font-vazirmatn), system-ui, sans-serif;
@@ -10,19 +9,16 @@
   --font-caption: var(--font-vazirmatn), system-ui, sans-serif;
   --font-price: var(--font-vazirmatn), system-ui, sans-serif;
 
-  /* سطوح و حاشیه‌ها */
   --color-canvas: #fcf9fb;
   --color-surface-canvas: #fcf9fb;
   --color-surface-card: #ffffff;
   --color-surface-muted: #f5eff4;
   --color-border-subtle: #e8dde6;
 
-  /* متن‌ها */
   --color-text-primary: #231620;
   --color-text-secondary: #6b5b67;
   --color-text-muted: #9c8d98;
 
-  /* رنگ‌های برند گرشا و وضعیت‌ها */
   --color-primary: #861473;
   --color-primary-hover: #6a0e5b;
   --color-on-primary: #ffffff;
@@ -44,13 +40,11 @@
   --color-danger: #b43b4c;
   --color-on-danger: #ffffff;
 
-  /* دایره‌های انتخاب رنگ محصول (Swatches) */
   --color-swatch-plum: #861473;
   --color-swatch-black: #1e1b18;
   --color-swatch-nude: #d8bfb0;
   --color-swatch-white: #ffffff;
 
-  /* سایز تایپوگرافی‌های Stitch */
   --text-display-lg: 2.75rem;
   --text-display-lg--line-height: 1.25;
   --text-display-lg--font-weight: 700;
@@ -80,7 +74,6 @@
   --text-price--font-weight: 700;
 }
 
-/* سرعت انیمیشن‌های اختصاصی Stitch */
 @utility duration-state-change {
   transition-duration: 200ms;
 }
@@ -89,7 +82,6 @@
   transition-duration: 350ms;
 }
 
-/* نمایش تمیز آیکون‌های Material Symbols */
 .material-symbols-outlined {
   font-variation-settings:
     "FILL" 0,

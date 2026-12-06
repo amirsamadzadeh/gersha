@@ -1,5 +1,6 @@
 import "./globals.css";
 import { Header } from "./components/layout/Header";
+import { ProductCategories } from "./components/templates/ProductCategories";
 const categories = [
   {
     title: "سوتین تک",
@@ -73,6 +74,7 @@ export default function Home() {
   return (
     <>
       <Header />
+      <ProductCategories />
     </>
   );
 }
