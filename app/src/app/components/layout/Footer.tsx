@@ -1,443 +1,268 @@
 "use client";
+
 import { useState } from "react";
+import type { ComponentType } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { MdKeyboardArrowDown } from "react-icons/md";
+import { ChevronDown, Clock, Mail, MapPin, Phone } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { FaInstagram } from "react-icons/fa6";
-import { RiTelegram2Fill } from "react-icons/ri";
-import { RiTwitterXLine } from "react-icons/ri";
+import { RiTelegram2Fill, RiTwitterXLine } from "react-icons/ri";
 import ScrollToTop from "@/app/utils/ScrollToTop";
 
-export function Footer() {
-  const [pageStatus, setPagestatus] = useState<boolean>(false);
-  const [linksStatus, setlinksStatus] = useState<boolean>(false);
-  const [categorieStatus, setCategorieStatus] = useState<boolean>(false);
-  const [accountStatus, setAccountPage] = useState<boolean>(false);
+type FooterLink = {
+  title: string;
+  href: string;
+};
+
+type LinkGroup = {
+  title: string;
+  links: FooterLink[];
+};
+
+type ContactItem = {
+  icon: LucideIcon;
+  text: string;
+  href?: string;
+};
+
+type Social = {
+  label: string;
+  href: string;
+  icon: ComponentType<{ className?: string }>;
+};
+
+const description =
+  "گرشا یک فروشگاه تخصصی لباس زیر زنانه است که با هدف ارائه محصولات با کیفیت و متنوع به مشتریان خود فعالیت می‌کند. ما به دنبال ایجاد تجربه خریدی راحت و مطمئن برای شما هستیم.";
+
+const linkGroups: LinkGroup[] = [
+  {
+    title: "دسته‌بندی محصولات",
+    links: [
+      { title: "فنردار", href: "/products?category=underwire" },
+      { title: "بدون فنر", href: "/products?category=wireless" },
+      { title: "پرسی (بدون درز)", href: "/products?category=seamless" },
+      { title: "اسفنجی", href: "/products?category=padded" },
+      { title: "توری و دانتل", href: "/products?category=lace" },
+      { title: "سوتین ست", href: "/products?category=sets" },
+    ],
+  },
+  {
+    title: "راهنمای خرید",
+    links: [
+      { title: "راهنمای سایز", href: "/size-guide" },
+      { title: "شرایط بازگشت کالا", href: "/return-policy" },
+      { title: "سوالات متداول", href: "/faq" },
+      { title: "قوانین و مقررات", href: "/terms" },
+    ],
+  },
+  {
+    title: "گرشا",
+    links: [
+      { title: "محصولات", href: "/products" },
+      { title: "درباره ما", href: "/about-us" },
+      { title: "تماس با ما", href: "/contact-us" },
+    ],
+  },
+  {
+    title: "حساب کاربری",
+    links: [
+      { title: "سفارش‌های من", href: "/dashboard/orders" },
+      { title: "اطلاعات حساب", href: "/dashboard/profile" },
+      { title: "آدرس‌ها", href: "/dashboard/addresses" },
+      { title: "علاقه‌مندی‌ها", href: "/dashboard/wishlist" },
+    ],
+  },
+];
+
+const contactItems: ContactItem[] = [
+  { icon: MapPin, text: "تهران، محلاتی" },
+  { icon: Phone, text: "09194059217", href: "tel:09194059217" },
+  { icon: Clock, text: "ساعت کاری: 09:00 الی 20:00" },
+  { icon: Mail, text: "info@test.com", href: "mailto:info@test.com" },
+];
+
+const socials: Social[] = [
+  { label: "اینستاگرام", href: "#", icon: FaInstagram },
+  { label: "تلگرام", href: "#", icon: RiTelegram2Fill },
+  { label: "ایکس", href: "#", icon: RiTwitterXLine },
+];
+
+// accordion on mobile, plain column on desktop
+function FooterColumn({ group }: { group: LinkGroup }) {
+  const [open, setOpen] = useState<boolean>(false);
+
   return (
-    <div className="w-full bg-surface border-t border-t-border-subtle mt-10 ">
-      {/* wrapper */}
-      <div className="px-2 md:px-3 lg:px-5 xl:px-7 2xl:px-12 pt-5">
-        {/* contact section  && link section*/}
+    <div className="border-b border-border-subtle lg:border-b-0">
+      {/* title */}
+      <button
+        type="button"
+        onClick={() => setOpen((prev) => !prev)}
+        aria-expanded={open}
+        className={`flex w-full items-center justify-between py-3 text-label-lg font-label transition-colors duration-state-change cursor-pointer lg:pointer-events-none lg:cursor-default lg:py-0 lg:pb-4 lg:text-text-primary ${open ? "text-primary" : "text-text-primary"}`}
+      >
+        {group.title}
+        <ChevronDown
+          size={18}
+          strokeWidth={1.75}
+          className={`transition-transform duration-300 lg:hidden ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+
+      {/* links */}
+      <div
+        className={`grid transition-[grid-template-rows] duration-300 lg:grid-rows-[1fr] ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+      >
         <div
-          className="flex flex-col lg:grid lg:grid-cols-6 lg:gap-4 lg:py-10 "
-          dir="rtl"
+          className={`overflow-hidden transition-[visibility] duration-300 lg:visible ${open ? "visible" : "invisible"}`}
         >
-          {/* contact section */}
-          <div className="lg:col-span-2">
-            {/* Mobile */}
-            <div className="flex flex-col lg:hidden text-right py-4">
-              <h3 className="text-[#1e1e20] text-base md:text-lg font-black">
-                اطلاعات تماس
-              </h3>
-              <p className="text-secondary text-sm md:text-base">
-                تهران , محلاتی
-              </p>
-              <div
-                className="grid grid-cols-6 mt-2 py-5 gap-5 items-start "
-                dir="rtl"
+          <div className="flex flex-col gap-2.5 pb-4 lg:pb-0">
+            {group.links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-body-md font-body text-text-secondary hover:text-primary transition-colors duration-state-change"
               >
-                <div className=" col-span-3 gap-1 flex flex-col ">
-                  <h3 className="text-[#1e1e20] text-base font-black">
-                    شماره تماس
-                  </h3>
-                  <a
-                    href="09194059217"
-                    className="font-body text-secondary text-sm leading-5 md:text-base"
-                  >
-                    09194059217
-                  </a>
-                </div>
-
-                <div className=" col-span-3 gap-1 flex flex-col">
-                  <h3 className="text-[#1e1e20] text-base font-black">
-                    ساعت کاری
-                  </h3>
-                  <p className="text-secondary text-sm">09:00 الی 20:00</p>
-                </div>
-
-                <div className=" col-span-3 gap-1 flex flex-col py-4">
-                  <h3 className="text-[#1e1e20] text-base font-black">ایمیل</h3>
-                  <a
-                    href="mailto:info@test.com"
-                    className="text-secondary text-sm"
-                  >
-                    info@test.com
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            {/* Desktop */}
-            <div className="hidden lg:flex flex-col  text-right ">
-              <h3 className="text-[#1e1e20] text-xl font-black">
-                اطلاعات تماس
-              </h3>
-              <p className="text-secondary text-base md:text-base">
-                تهران، محلاتی
-              </p>
-              <div
-                className="grid grid-cols-6 mt-2 py-5 gap-5 items-start "
-                dir="rtl"
-              >
-                <div className=" col-span-3 gap-1 flex flex-col ">
-                  <h3 className="text-[#1e1e20] text-xl font-black">
-                    شماره تماس
-                  </h3>
-                  <a href="02100" className="text-secondary text-base">
-                    09194059217
-                  </a>
-                </div>
-
-                <div className=" col-span-3 gap-1 flex flex-col">
-                  <h3 className="text-[#1e1e20] text-xl font-black">
-                    ساعت کاری
-                  </h3>
-                  <p className="text-secondary text-base">09:00 الی 20:00</p>
-                </div>
-
-                <div className=" col-span-3 gap-1 flex flex-col py-4">
-                  <h3 className="text-[#1e1e20] text-xl font-black">ایمیل</h3>
-                  <a
-                    href="mailto:info@test.com"
-                    className="text-secondary text-base"
-                  >
-                    info@test.com
-                  </a>
-                </div>
-              </div>
-            </div>
+                {link.title}
+              </Link>
+            ))}
           </div>
-
-          {/* links section */}
-          <div className="lg:col-span-4 lg:justify-between">
-            {/* Mobile */}
-            <div className="flex flex-col lg:hidden">
-              <div className="border-b border-b-border-subtle  pb-3">
-                {/* title */}
-                <div
-                  className="flex flex-row justify-between items-center curser-pointer hover:text-primary transition-all ease-in"
-                  onClick={() => setPagestatus((prevState) => !prevState)}
-                >
-                  <h3
-                    className={`${pageStatus ? "text-primary" : "text-[#1e1e20]"} md:text-lg font-black hover:text-primary`}
-                  >
-                    صفحات
-                  </h3>
-                  <MdKeyboardArrowDown />
-                </div>
-                {/* links */}
-                <div
-                  className={`flex flex-col  gap-2.5 lg:gap-4 mt-1 ${pageStatus ? "visible" : "hidden"}`}
-                >
-                  <Link
-                    href="/products"
-                    className="text-[#1e1e20b2] text-sm md:text-base hover:text-primary"
-                  >
-                    محصولات
-                  </Link>
-
-                  <Link
-                    href="/faq"
-                    className="text-[#1e1e20b2] text-sm md:text-base hover:text-primary"
-                  >
-                    سوالات متداول
-                  </Link>
-
-                  <Link
-                    href="/about-us"
-                    className="text-[#1e1e20b2] text-sm md:text-base hover:text-primary"
-                  >
-                    درباره ما
-                  </Link>
-
-                  <Link
-                    href="/contact-us"
-                    className="text-[#1e1e20b2] text-sm md:text-base hover:text-primary"
-                  >
-                    تماس با ما
-                  </Link>
-
-                  <Link
-                    href="/dashboard"
-                    className="text-[#1e1e20b2] text-sm md:text-base hover:text-primary"
-                  >
-                    داشبورد
-                  </Link>
-                </div>
-              </div>
-
-              <div className="border-b border-b-border-subtle  pb-3">
-                {/* title */}
-                <div
-                  className="flex flex-row justify-between text-[#1e1e20] font-black pb-3 pt-3 items-center curser-pointer hover:text-primary"
-                  onClick={() => setlinksStatus((prevState) => !prevState)}
-                >
-                  <h3
-                    className={` ${linksStatus ? "text-primary" : "text-[#1e1e20]"} font-black  md:text-lg hover:text-primary`}
-                  >
-                    لینک های مفید
-                  </h3>
-                  <MdKeyboardArrowDown />
-                </div>
-                {/* links */}
-                <div
-                  className={`flex flex-col  gap-2.5 lg:gap-4 mt-1 ${linksStatus ? "visible" : "hidden"}`}
-                >
-                  <Link
-                    href="/dashboard"
-                    className="text-[#1e1e20b2] text-sm md:text-base hover:text-primary"
-                  >
-                    داشبورد
-                  </Link>
-                  <Link
-                    href="/products"
-                    className="text-[#1e1e20b2] text-sm md:text-base hover:text-primary"
-                  >
-                    محصولات
-                  </Link>
-                </div>
-              </div>
-
-              <div className="border-b border-b-border-subtle pb-3">
-                {/* title */}
-                <div
-                  className="flex flex-row justify-between text-[#1e1e20] font-black pb-3 pt-3 items-center curser-pointer hover:text-primary"
-                  onClick={() => setCategorieStatus((prevState) => !prevState)}
-                >
-                  <h3
-                    className={` ${categorieStatus ? "text-primary" : "text-[#1e1e20]"} font-black md:text-lg hover:text-primary`}
-                  >
-                    دسته بندی محصولات
-                  </h3>
-                  <MdKeyboardArrowDown />
-                </div>
-                {/* links */}
-                <div
-                  className={`flex flex-col  gap-2.5 lg:gap-4 mt-1 ${categorieStatus ? "visible" : "hidden"}`}
-                >
-                  <Link
-                    href="/products?category=turkish-coffe"
-                    className="text-[#1e1e20b2] text-sm md:text-base hover:text-primary"
-                  >
-                    قهوه ترک
-                  </Link>
-                  <Link
-                    href="/products?category=espresso"
-                    className="text-[#1e1e20b2] text-sm md:text-base hover:text-primary"
-                  >
-                    قهوه اسپرسو
-                  </Link>
-                  <Link
-                    href="/products?category=brewed-coffe"
-                    className="text-[#1e1e20b2] text-sm md:text-base hover:text-primary"
-                  >
-                    قهوه دمی
-                  </Link>
-                  <Link
-                    href="/products?category=syrup"
-                    className="text-[#1e1e20b2] text-sm md:text-base  hover:text-primary"
-                  >
-                    سیروپ ها
-                  </Link>
-                </div>
-              </div>
-
-              <div className="border-b border-b-border-subtle pb-3">
-                {/* title */}
-                <div
-                  className="flex flex-row justify-between  font-black text-[#1e1e20b2] hover:text-primary pb-3 pt-3 items-center curser-pointer"
-                  onClick={() => setAccountPage((prevState) => !prevState)}
-                >
-                  <h3
-                    className={` ${accountStatus ? "text-primary" : "text-[#1e1e20]"} md:text-lg font-black hover:text-primary`}
-                  >
-                    حساب کاربری
-                  </h3>
-                  <MdKeyboardArrowDown />
-                </div>
-                {/* links */}
-                <div
-                  className={`flex flex-col  gap-2.5 lg:gap-4 mt-1 ${accountStatus ? "visible" : "hidden"}`}
-                >
-                  <Link
-                    href="/dashboard/orders"
-                    className="text-[#1e1e20b2] text-sm md:text-base hover:text-primary"
-                  >
-                    سفارشات من
-                  </Link>
-                  <Link
-                    href="/dashboard/profile"
-                    className="text-[#1e1e20b2] text-sm md:text-base hover:text-primary"
-                  >
-                    اطلاعات حساب
-                  </Link>
-                  <Link
-                    href="/dashboard/addresses"
-                    className="text-[#1e1e20b2] text-sm md:text-base hover:text-primary"
-                  >
-                    آدرس ها
-                  </Link>
-                  <Link
-                    href="/dashboard/wishLists"
-                    className="text-[#1e1e20b2] text-sm md:text-base hover:text-primary"
-                  >
-                    علاقه مندی ها
-                  </Link>
-                </div>
-              </div>
-            </div>
-            {/* Desktop */}
-            <div className="hidden lg:grid lg:grid-cols-4 gap-8 text-right">
-              <div>
-                <h3 className="text-[#1e1e20] md:text-base font-black mb-2">
-                  صفحات
-                </h3>
-                <div className="flex flex-col gap-2.5">
-                  <Link
-                    href="/products"
-                    className="text-[#1e1e20b2] text-base md:text-base hover:text-primary"
-                  >
-                    محصولات
-                  </Link>
-                  <Link
-                    href="/faq"
-                    className="text-[#1e1e20b2] text-base md:text-base hover:text-primary"
-                  >
-                    سوالات متداول
-                  </Link>
-                  <Link
-                    href="/about-us"
-                    className="text-[#1e1e20b2] text-base md:text-base hover:text-primary"
-                  >
-                    درباره ما
-                  </Link>
-
-                  <Link
-                    href="/contact-us"
-                    className="text-[#1e1e20b2] text-base hover:text-primary"
-                  >
-                    تماس با ما
-                  </Link>
-                </div>
-              </div>
-
-              <div>
-                {/* title */}
-                <h3 className=" text-[#1e1e20] font-black mb-2 text-base cursor-pointer">
-                  لینک های مفید
-                </h3>
-
-                {/* links */}
-                <div className="flex flex-col  gap-2.5  mt-1">
-                  <Link
-                    href="/dashboard/orders"
-                    className="text-[#1e1e20b2] text-base  hover:text-primary"
-                  >
-                    سفارش ها
-                  </Link>
-
-                  <Link
-                    href="/dashboard/wishlist"
-                    className="text-[#1e1e20b2] text-base  hover:text-primary"
-                  >
-                    علاقه مندی ها
-                  </Link>
-                </div>
-              </div>
-
-              <div>
-                {/* title */}
-                <h3 className=" text-[#1e1e20] text-nowrap tracking-tight font-black mb-2 text-base cursor-pointer">
-                  دسته بندی محصولات
-                </h3>
-
-                {/* links */}
-                <div className="flex flex-col  gap-2.5 lg:gap-4 mt-1 ">
-                  <Link
-                    href={`/products?category=turkish-coffe`}
-                    className="text-[#1e1e20b2] text-base hover:text-primary"
-                  >
-                    قهوه ترک
-                  </Link>
-                  <Link
-                    href="/products?category=espresso"
-                    className="text-[#1e1e20b2] text-base hover:text-primary"
-                  >
-                    قهوه اسپرسو
-                  </Link>
-                  <Link
-                    href="/products?category=brewed-coffe"
-                    className="text-[#1e1e20b2] text-base hover:text-primary"
-                  >
-                    قهوه دمی
-                  </Link>
-                  <Link
-                    href="/products?category=syrups"
-                    className="text-[#1e1e20b2] text-base  hover:text-primary"
-                  >
-                    سیروپ ها
-                  </Link>
-                </div>
-              </div>
-
-              <div>
-                {/* title */}
-                <h3 className=" text-[#1e1e20] mb-2 text-base font-black cursor-pointer">
-                  حساب کاربری
-                </h3>
-
-                {/* links */}
-                <div className="flex flex-col  gap-2.5 lg:gap-4 mt-1 ">
-                  <Link
-                    href="/dashboard/orders"
-                    className="text-[#1e1e20b2] text-base hover:text-primary"
-                  >
-                    سفارشات من
-                  </Link>
-                  <Link
-                    href="/dashboard/profile"
-                    className="text-[#1e1e20b2] text-base hover:text-primary"
-                  >
-                    اطلاعات حساب
-                  </Link>
-                  <Link
-                    href="/dashboard/addresses"
-                    className="text-[#1e1e20b2] text-base hover:text-primary"
-                  >
-                    آدرس ها
-                  </Link>
-                  <Link
-                    href="/dashboard/wishLists"
-                    className="text-[#1e1e20b2] text-base hover:text-primary"
-                  >
-                    علاقه مندی ها
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        {/* end of contact section && link section */}
-
-        {/* history */}
-        <div className="flex flex-col items-start py-10" dir="rtl">
-          <p className="text-black text-base text-right">
-            گرشا یک فروشگاه تخصصی لباس زیر زنانه است که با هدف ارائه محصولات با
-            کیفیت و متنوع به مشتریان خود فعالیت می‌کند. ما به دنبال ایجاد تجربه
-            خریدی راحت و مطمئن برای شما هستیم.
-          </p>
-        </div>
-
-        {/* icons and Scroll to Top*/}
-        <div className="flex justify-between items-center gap-3 py-8 ">
-          <div className="flex gap-3 items-center">
-            <FaInstagram className=" size-5 opacity-50 hover:opacity-100 cursor-pointer" />
-            <RiTelegram2Fill className=" size-5 opacity-50 hover:opacity-100 cursor-pointer" />
-            <RiTwitterXLine className=" size-5 opacity-50 hover:opacity-100 cursor-pointer" />
-          </div>
-
-          <ScrollToTop />
         </div>
       </div>
     </div>
+  );
+}
+
+// official enamad badge (set the ids in .env.local after you get them)
+function EnamadBadge() {
+  const id = process.env.NEXT_PUBLIC_ENAMAD_ID;
+  const code = process.env.NEXT_PUBLIC_ENAMAD_CODE;
+
+  if (!id || !code) {
+    // placeholder only while developing
+    if (process.env.NODE_ENV !== "development") return null;
+
+    return (
+      <div className="flex h-20 w-20 items-center justify-center rounded-lg border border-dashed border-border-subtle p-2 text-center text-caption font-caption text-text-secondary">
+        جای نماد اینماد
+      </div>
+    );
+  }
+
+  return (
+    <a
+      referrerPolicy="origin"
+      target="_blank"
+      rel="noopener"
+      href={`https://trustseal.enamad.ir/?id=${id}&Code=${code}`}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        referrerPolicy="origin"
+        src={`https://trustseal.enamad.ir/logo.aspx?id=${id}&Code=${code}`}
+        alt="نماد اعتماد الکترونیکی"
+        className="h-20 w-auto cursor-pointer"
+      />
+    </a>
+  );
+}
+
+export function Footer() {
+  const year = new Date().toLocaleDateString("fa-IR", { year: "numeric" });
+
+  return (
+    <footer
+      dir="rtl"
+      className="mt-12 border-t border-border-subtle bg-surface-card"
+    >
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-10 lg:pt-14">
+        {/* brand and links */}
+        <div className="flex flex-col gap-8 lg:grid lg:grid-cols-12 lg:gap-10">
+          {/* brand and contact */}
+          <div className="space-y-5 lg:col-span-4">
+            <Link href="/" className="inline-block">
+              <Image
+                src="/LogoDesktop.png"
+                width={105}
+                height={30}
+                alt="لوگوی گرشا"
+              />
+            </Link>
+
+            <p className="max-w-sm text-body-md font-body text-text-secondary">
+              {description}
+            </p>
+
+            <ul className="space-y-3">
+              {contactItems.map((item) => {
+                const Icon = item.icon;
+
+                return (
+                  <li
+                    key={item.text}
+                    className="flex items-center gap-3 text-body-md font-body text-text-secondary"
+                  >
+                    <Icon
+                      size={18}
+                      strokeWidth={1.75}
+                      className="shrink-0 text-primary"
+                    />
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        dir="ltr"
+                        className="hover:text-primary transition-colors duration-state-change"
+                      >
+                        {item.text}
+                      </a>
+                    ) : (
+                      <span>{item.text}</span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          {/* link groups */}
+          <div className="grid grid-cols-1 lg:col-span-8 lg:grid-cols-4 lg:gap-8">
+            {linkGroups.map((group) => (
+              <FooterColumn key={group.title} group={group} />
+            ))}
+          </div>
+        </div>
+
+        {/* bottom bar */}
+        <div className="mt-6 flex flex-col gap-6 py-6 lg:mt-10 lg:flex-row lg:items-center lg:justify-between lg:border-t lg:border-border-subtle">
+          <p className="order-last text-caption font-caption text-text-secondary lg:order-first">
+            © {year} گرشا — تمامی حقوق محفوظ است.
+          </p>
+
+          <div className="flex flex-wrap items-center justify-between gap-6 lg:justify-end">
+            <EnamadBadge />
+
+            {/* socials */}
+            <div className="flex items-center gap-3">
+              {socials.map((social) => {
+                const Icon = social.icon;
+
+                return (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    aria-label={social.label}
+                    className="flex size-9 items-center justify-center rounded-full border border-border-subtle text-text-secondary hover:border-primary hover:text-primary transition-colors duration-state-change"
+                  >
+                    <Icon className="size-4" />
+                  </a>
+                );
+              })}
+            </div>
+
+            <ScrollToTop />
+          </div>
+        </div>
+      </div>
+    </footer>
   );
 }
