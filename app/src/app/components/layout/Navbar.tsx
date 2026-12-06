@@ -1,20 +1,23 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { Search, User, ShoppingCart, Menu } from "lucide-react";
 import { useState } from "react";
 import { CartButton } from "../ui/home/CartButton";
 import { SearchBar } from "../ui/home/SearchBar";
+import CartSection from "../templates/Navbar/CartSection";
+import { UserSection } from "../templates/Navbar/UserSection";
+import { CartSlider } from "../templates/Navbar/CartSlider";
+import { MobileMenu } from "../ui/home/MobileMenu";
 
 export const Navbar = () => {
   const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false);
 
   return (
-    <header className="block child:items-center child:justify-between  w-full border-b border-b-border-subtle sticky top-0 z-30">
+    <header className="block child:items-center child:justify-between  w-full border-b border-b-border-subtle sticky bg-surface-canvas/95  top-0 z-30">
       {/* Mobile Menu */}
       <div className="flex md:hidden justify-between h-16.25 items-center px-4 py-3">
         {/* Menu icon */}
-        <Menu strokeWidth={1.75} className="cursor-pointer" />
+        <MobileMenu user={null} />
 
         {/* GershLink Logo */}
         <Link href="/">
@@ -26,8 +29,11 @@ export const Navbar = () => {
           />
         </Link>
 
-        {/* cart icon */}
-        <CartButton count={0} />
+        {/* search and cart */}
+<div className="flex items-center gap-1">
+  <SearchBar />
+  <CartSlider />
+</div>
       </div>
 
       {/* Desktop Menu after Npx */}
@@ -79,12 +85,14 @@ export const Navbar = () => {
           <SearchBar />
 
           {/* profile */}
-          <button className="flex w-10 h-10 p-2.5 items-center justify-center rounded-md text-text-primary hover:bg-surface-muted transition-colors duration-state-change cursor-pointer">
+          {/* <button className="flex w-10 h-10 p-2.5 items-center justify-center rounded-md text-text-primary hover:bg-surface-muted transition-colors duration-state-change cursor-pointer">
             <User strokeWidth={1.4} />
-          </button>
+          </button> */}
+          <UserSection user={null}/>
 
           {/* cart icon */}
-          <CartButton count={0} />
+          {/* <CartButton count={0} /> */}
+          <CartSection />
         </div>
       </div>
     </header>
