@@ -1,4 +1,4 @@
-import { Header } from "@/app/components/layout/Header";
+import { FeaturedProducts } from "@/app/components/layout/FeaturedProducts";
 import { ProductCategories } from "@/app/components/templates/ProductCategories";
 import { ShopByCup } from "@/app/components/templates/ShopByCup";
 import { ValueStrip } from "@/app/components/templates/ValueStrip";
@@ -77,7 +77,7 @@ const stroke = {
 export default function Home() {
   return (
     <>
-      <Header />
+      <FeaturedProducts />
       <ProductCategories />
       <ShopByCup />
       <ValueStrip />

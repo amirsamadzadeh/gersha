@@ -50,7 +50,7 @@ const products: Product[] = [
   },
 ];
 
-export function Header() {
+export function FeaturedProducts() {
   return (
     <div className="w-full container-page mt-4">
       <div className="rounded-xl bg-primary p-5 lg:p-6 flex flex-col lg:flex-row items-stretch gap-6 overflow-hidden">
