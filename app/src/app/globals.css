@@ -13,7 +13,26 @@
       padding-inline: 1.2rem;
     }
   }
+
+  .scrollbar-subtle {
+    scrollbar-width: thin;
+    scrollbar-color: #e8dde6 transparent; /* border-subtle */
+  }
+
+  .scrollbar-subtle::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-subtle::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-subtle::-webkit-scrollbar-thumb {
+    background: #e8dde6; /* border-subtle */
+    border-radius: 9999px;
+  }
 }
+
 @theme inline {
   --font-sans: var(--font-vazirmatn), system-ui, sans-serif;
 
