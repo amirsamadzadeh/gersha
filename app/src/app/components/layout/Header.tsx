@@ -73,7 +73,7 @@ export function Header() {
 
           {/* button all products */}
           <Link
-            href="#styles"
+            href="/products"
             className="inline-flex items-center justify-center w-full px-5 py-3 rounded-md bg-surface-card text-primary hover:bg-soft-tint text-label-lg font-label transition-colors duration-state-change"
           >
             مشاهده همه محصولات

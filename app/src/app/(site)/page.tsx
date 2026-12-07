@@ -1,4 +1,3 @@
-import "@/app/globals.css";
 import { Header } from "@/app/components/layout/Header";
 import { ProductCategories } from "@/app/components/templates/ProductCategories";
 import { ShopByCup } from "@/app/components/templates/ShopByCup";
