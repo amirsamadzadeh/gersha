@@ -1,27 +1,17 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { NavLinks } from "./NavLinks";
 import { SearchBar } from "../ui/home/SearchBar";
 import CartSection from "../templates/Navbar/CartSection";
 import { UserSection } from "../templates/Navbar/UserSection";
 import { CartSlider } from "../templates/Navbar/CartSlider";
 import { MobileMenu } from "../ui/home/MobileMenu";
 
-type NavLink = {
-  title: string;
-  href: string;
-};
 
-const navLinks: NavLink[] = [
-  { title: "سوتین تک", href: "/products" },
-  { title: "سوتین ست", href: "/products?category=sets" },
-  { title: "بر اساس کاپ", href: "/#by-cup" },
-  { title: "راهنمای سایز", href: "/size-guide" },
-];
 
 export const Navbar = () => {
-  const pathname = usePathname();
+
 
   return (
     <header className="block w-full border-b border-b-border-subtle sticky bg-surface-canvas/95 top-0 z-30">
@@ -62,19 +52,8 @@ export const Navbar = () => {
           />
         </Link>
 
-        {/* list items in middle */}
-       <ul className="flex items-center gap-8">
-          {navLinks.map((link) => (
-            <li key={link.title}>
-              <Link
-                href={link.href}
-                className={`text-label-lg font-label hover:text-primary transition-colors duration-state-change ${pathname === link.href ? "text-primary" : "text-text-secondary"}`}
-              >
-                {link.title}
-              </Link>
-            </li>
-          ))}
-        </ul>
+       {/* list items in middle */}
+        <NavLinks />
 
         {/* icons and search bar */}
         <div className="flex items-center gap-7">
