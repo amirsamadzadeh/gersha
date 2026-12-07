@@ -26,7 +26,7 @@ export const Navbar = () => {
   return (
     <header className="block w-full border-b border-b-border-subtle sticky bg-surface-canvas/95 top-0 z-30">
       {/* Mobile Menu */}
-      <div className="container-page flex md:hidden justify-between items-center h-16.25">
+      <div className="container-page flex lg:hidden justify-between items-center h-16.25">
         {/* Menu icon */}
         <MobileMenu user={null} />
 
@@ -48,7 +48,7 @@ export const Navbar = () => {
       </div>
 
       {/* Desktop Menu */}
-      <div className="container-page hidden md:flex justify-between items-center h-20">
+      <div className="container-page hidden lg:flex justify-between items-center h-20">
         {/* GershLink Logo */}
         <Link
           href="/"
@@ -63,7 +63,7 @@ export const Navbar = () => {
         </Link>
 
         {/* list items in middle */}
-        <ul className="hidden lg:flex items-center gap-8">
+       <ul className="flex items-center gap-8">
           {navLinks.map((link) => (
             <li key={link.title}>
               <Link
