@@ -34,6 +34,8 @@ export type ProductDetail = {
   sku: string;
   name: string;
   categorySlug: string;
+  cup: "A" | "B" | "C" | "D";
+  type: string;
   price: number; // toman
   badge?: string;
   description: string;
@@ -58,6 +60,8 @@ const products: ProductDetail[] = [
     categorySlug: "underwire",
     price: 1280000,
     badge: "ابریشم و دانتل فرانسوی",
+    cup: "B",
+    type: "فنردار",
     description:
       "نیم‌تنه توری و ابریشمی آوا با دانتل فرانسوی، فنر نرم و بندهای قابل تنظیم؛ فرمی طبیعی و راحت برای استفاده روزمره. ارسال محرمانه به سراسر ایران.",
     attributes: [

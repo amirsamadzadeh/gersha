@@ -188,11 +188,19 @@ export default async function ProductPage({ params }: PageProps) {
           </div>
 
           <ProductPurchase
-            price={product.price}
+            product={{
+            productId: product.id,
+            slug: product.slug,
+            name: product.name,
+            img: product.images[0].src,
+            price: product.price,
+            cup: product.cup,
+            type: product.type,
+            }}
             colors={product.colors}
             sizes={product.sizes}
             maxQty={product.maxQty}
-          />
+            />
 
           {/* shipping note */}
           <div className="flex items-start gap-3 rounded-lg border border-border-subtle bg-surface-card p-3.5">

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import {
   Loader2,
@@ -12,50 +13,44 @@ import {
   Trash2,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import type {
-  ProductColor,
-  ProductSize,
-  SwatchKey,
-} from "@/data/product-detail";
+import { ColorDot } from "@/components/ui/ColorDot";
+import type { ProductColor, ProductSize } from "@/data/product-detail";
+import { cartStore } from "@/lib/cart-store";
+import type { CartProduct } from "@/lib/cart-store";
 import { formatNumber, formatPrice } from "@/lib/format";
-
-// full class names so tailwind can see them
-const swatchClass: Record<SwatchKey, string> = {
-  plum: "bg-swatch-plum",
-  black: "bg-swatch-black",
-  nude: "bg-swatch-nude",
-  white: "bg-swatch-white",
-};
+import { useCart } from "@/lib/use-cart";
 
 // mock cart api (replace with real endpoint later)
 const mockUpdateCart = (variantKey: string, qty: number) =>
   new Promise<void>((resolve) => setTimeout(resolve, 600));
 
 type ProductPurchaseProps = {
-  price: number;
+  product: CartProduct;
   colors: ProductColor[];
   sizes: ProductSize[];
   maxQty: number;
 };
 
 export function ProductPurchase({
-  price,
+  product,
   colors,
   sizes,
   maxQty,
 }: ProductPurchaseProps) {
+  const router = useRouter();
+  const { items } = useCart();
+
   const [colorId, setColorId] = useState<string>(
     colors.find((c) => c.inStock)?.id ?? "",
   );
   const [size, setSize] = useState<string>(
     sizes.find((s) => s.inStock)?.label ?? "",
   );
-  // quantity in cart per variant (color + size), 0 = not in cart
-  const [cart, setCart] = useState<Record<string, number>>({});
   const [pending, setPending] = useState<boolean>(false);
 
-  const variantKey = `${colorId}-${size}`;
-  const qty = cart[variantKey] ?? 0;
+  // quantity in cart per variant (color + size), 0 = not in cart
+  const variantKey = `${product.productId}-${colorId}-${size}`;
+  const qty = items.find((item) => item.key === variantKey)?.qty ?? 0;
   const selectedColor = colors.find((c) => c.id === colorId);
   const canBuy = Boolean(colorId && size);
 
@@ -65,10 +60,25 @@ export function ProductPurchase({
     setPending(true);
     try {
       await mockUpdateCart(variantKey, next);
-      setCart((prev) => ({ ...prev, [variantKey]: next }));
+      cartStore.setQty(
+        {
+          ...product,
+          key: variantKey,
+          colorId,
+          colorName: selectedColor?.name ?? "",
+          size,
+          maxQty,
+        },
+        next,
+      );
 
-      if (qty === 0) toast.success("به سبد خرید اضافه شد");
-      else if (next === 0) toast("از سبد خرید حذف شد");
+      if (qty === 0) {
+        toast.success("به سبد خرید اضافه شد", {
+          action: { label: "مشاهده سبد", onClick: () => router.push("/cart") },
+        });
+      } else if (next === 0) {
+        toast("از سبد خرید حذف شد");
+      }
     } catch {
       toast.error("خطایی پیش آمد، دوباره تلاش کنید");
     } finally {
@@ -108,9 +118,7 @@ export function ProductPurchase({
                 className="peer sr-only"
               />
               <span className="flex h-10 items-center gap-2 rounded-full border border-border-subtle px-3.5 text-body-md text-text-primary transition-colors duration-state-change peer-checked:border-primary peer-checked:bg-soft-tint peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary peer-disabled:cursor-not-allowed peer-disabled:opacity-50">
-                <span
-                  className={`size-4 rounded-full border border-border-subtle ${swatchClass[color.swatch]}`}
-                />
+                <ColorDot swatch={color.swatch} />
                 {color.name}
               </span>
             </label>
@@ -162,7 +170,7 @@ export function ProductPurchase({
         <div className="shrink-0 lg:hidden">
           <p className="text-caption text-text-muted">قیمت محصول</p>
           <p className="text-price text-text-primary tabular-nums">
-            {formatPrice(price)}
+            {formatPrice(product.price)}
           </p>
         </div>
 
