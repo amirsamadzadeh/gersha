@@ -1,8 +1,8 @@
-import "./globals.css";
-import { Header } from "./components/layout/Header";
-import { ProductCategories } from "./components/templates/ProductCategories";
-import { ShopByCup } from "./components/templates/ShopByCup";
-import { ValueStrip } from "./components/templates/ValueStrip";
+import "@/app/globals.css";
+import { Header } from "@/app/components/layout/Header";
+import { ProductCategories } from "@/app/components/templates/ProductCategories";
+import { ShopByCup } from "@/app/components/templates/ShopByCup";
+import { ValueStrip } from "@/app/components/templates/ValueStrip";
 
 
 

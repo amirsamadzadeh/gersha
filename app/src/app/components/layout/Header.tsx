@@ -52,7 +52,7 @@ const products: Product[] = [
 
 export function Header() {
   return (
-    <div className="w-full container-page">
+    <div className="w-full container-page mt-4">
       <div className="rounded-xl bg-primary p-5 lg:p-6 flex flex-col lg:flex-row items-stretch gap-6 overflow-hidden">
         {/* right section */}
         <div className="lg:w-[26%] shrink-0 flex flex-col justify-between gap-6 py-2 ps-2 text-on-primary">
