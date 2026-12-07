@@ -63,7 +63,7 @@ export function Header() {
               منتخب کارگاه
             </span>
 
-            <h1 className="text-headline-lg font-bold text-on-primary text-balance">
+            <h1 className="text-headline-md font-headline text-on-primary text-balance">
               منتخب‌های کارگاه گرشا
             </h1>
             <p className="text-body-md font-body text-on-primary/90">
