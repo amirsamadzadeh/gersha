@@ -1,7 +1,7 @@
-import { FeaturedProducts } from "@/app/components/layout/FeaturedProducts";
-import { ProductCategories } from "@/app/components/templates/ProductCategories";
-import { ShopByCup } from "@/app/components/templates/ShopByCup";
-import { ValueStrip } from "@/app/components/templates/ValueStrip";
+import { FeaturedProducts } from "@/app/components/home/FeaturedProducts";
+import { ProductCategories } from "@/app/components/home/ProductCategories";
+import { ShopByCup } from "@/app/components/home/ShopByCup";
+import { ValueStrip } from "@/app/components/home/ValueStrip";
 
 
 
