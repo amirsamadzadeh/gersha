@@ -1,7 +1,7 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import { Vazirmatn } from "next/font/google";
-import { AppToaster } from "@/app/components/ui/AppToaster";
+import { AppToaster } from "@/components/ui/AppToaster";
 
 const vazirmatn = Vazirmatn({
   subsets: ["arabic"],
