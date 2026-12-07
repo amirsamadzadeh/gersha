@@ -152,7 +152,7 @@ export default function LoginRegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-surface-canvas p-4">
+    <div className="min-h-dvh flex items-center justify-center bg-surface-canvas p-4">
       <div className="w-full max-w-sm rounded-2xl border border-border-subtle bg-surface-card p-6 sm:p-8 space-y-6">
         {/* logo */}
         <Link href="/" className="flex justify-center">
@@ -208,7 +208,7 @@ export default function LoginRegisterPage() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="0912 345 6789"
-                className="w-full h-12 px-4 text-center rounded-md border border-border-subtle bg-surface-canvas text-body-md font-body text-text-primary placeholder:text-text-secondary focus:border-primary outline-none transition-colors duration-state-change"
+                className="w-full h-12 px-4 text-center rounded-md border border-border-subtle bg-surface-canvas text-body-md font-body text-text-primary placeholder:text-text-muted focus:border-primary outline-none transition-colors duration-state-change"
               />
               {error ? (
                 <p className="text-caption font-caption text-danger">{error}</p>
@@ -264,10 +264,11 @@ export default function LoginRegisterPage() {
                 inputMode="numeric"
                 dir="ltr"
                 maxLength={OTP_LENGTH}
+                autoComplete="one-time-code"
                 value={otp}
                 onChange={(e) => setOtp(e.target.value)}
                 placeholder="----"
-                className="w-full h-12 px-4 text-center tracking-[0.5em] rounded-md border border-border-subtle bg-surface-canvas text-headline-sm font-headline text-text-primary placeholder:text-text-secondary focus:border-primary outline-none transition-colors duration-state-change"
+                className="w-full h-12 px-4 text-center tracking-[0.5em] rounded-md border border-border-subtle bg-surface-canvas text-headline-sm font-headline text-text-primary placeholder:text-text-muted focus:border-primary outline-none transition-colors duration-state-change"
               />
               {error ? (
                 <p className="text-caption font-caption text-danger">{error}</p>
@@ -323,7 +324,7 @@ export default function LoginRegisterPage() {
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
                   placeholder="مثلا نگار"
-                  className="w-full h-12 px-4 rounded-md border border-border-subtle bg-surface-canvas text-body-md font-body text-text-primary placeholder:text-text-secondary focus:border-primary outline-none transition-colors duration-state-change"
+                  className="w-full h-12 px-4 rounded-md border border-border-subtle bg-surface-canvas text-body-md font-body text-text-primary placeholder:text-text-muted focus:border-primary outline-none transition-colors duration-state-change"
                 />
               </div>
 
@@ -340,7 +341,7 @@ export default function LoginRegisterPage() {
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
                   placeholder="مثلا احمدی"
-                  className="w-full h-12 px-4 rounded-md border border-border-subtle bg-surface-canvas text-body-md font-body text-text-primary placeholder:text-text-secondary focus:border-primary outline-none transition-colors duration-state-change"
+                  className="w-full h-12 px-4 rounded-md border border-border-subtle bg-surface-canvas text-body-md font-body text-text-primary placeholder:text-text-muted focus:border-primary outline-none transition-colors duration-state-change"
                 />
               </div>
             </div>
