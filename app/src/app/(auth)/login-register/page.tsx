@@ -5,8 +5,10 @@ import type { FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ChevronRight, Loader2 } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { toast } from "sonner";
+import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/Input";
 
 type Step = "phone" | "otp" | "name";
 
@@ -199,7 +201,7 @@ export default function LoginRegisterPage() {
               >
                 شماره موبایل
               </label>
-              <input
+              <Input
                 id="phone"
                 type="tel"
                 inputMode="numeric"
@@ -208,21 +210,16 @@ export default function LoginRegisterPage() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="0912 345 6789"
-                className="w-full h-12 px-4 text-center rounded-md border border-border-subtle bg-surface-canvas text-body-md font-body text-text-primary placeholder:text-text-muted focus:border-primary outline-none transition-colors duration-state-change"
+                className="text-center"
               />
               {error ? (
                 <p className="text-caption font-caption text-danger">{error}</p>
               ) : null}
             </div>
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-md bg-primary py-3 text-on-primary text-label-lg font-label hover:bg-primary-hover transition-colors duration-state-change disabled:opacity-60 cursor-pointer"
-            >
-              {loading ? <Loader2 size={18} className="animate-spin" /> : null}
+            <Button type="submit" loading={loading}>
               دریافت کد تایید
-            </button>
+            </Button>
 
             <p className="text-caption font-caption text-text-secondary">
               ورود شما به معنای پذیرش{" "}
@@ -258,31 +255,26 @@ export default function LoginRegisterPage() {
             </div>
 
             <div className="space-y-2">
-              <input
+              <Input
                 ref={otpInputRef}
+                variant="otp"
                 type="tel"
                 inputMode="numeric"
+                autoComplete="one-time-code"
                 dir="ltr"
                 maxLength={OTP_LENGTH}
-                autoComplete="one-time-code"
                 value={otp}
                 onChange={(e) => setOtp(e.target.value)}
                 placeholder="----"
-                className="w-full h-12 px-4 text-center tracking-[0.5em] rounded-md border border-border-subtle bg-surface-canvas text-headline-sm font-headline text-text-primary placeholder:text-text-muted focus:border-primary outline-none transition-colors duration-state-change"
               />
               {error ? (
                 <p className="text-caption font-caption text-danger">{error}</p>
               ) : null}
             </div>
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-md bg-primary py-3 text-on-primary text-label-lg font-label hover:bg-primary-hover transition-colors duration-state-change disabled:opacity-60 cursor-pointer"
-            >
-              {loading ? <Loader2 size={18} className="animate-spin" /> : null}
+            <Button type="submit" loading={loading}>
               تایید و ورود
-            </button>
+            </Button>
 
             <button
               type="button"
@@ -317,14 +309,13 @@ export default function LoginRegisterPage() {
                 >
                   نام
                 </label>
-                <input
+                <Input
                   id="firstName"
                   type="text"
                   autoFocus
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
                   placeholder="مثلا نگار"
-                  className="w-full h-12 px-4 rounded-md border border-border-subtle bg-surface-canvas text-body-md font-body text-text-primary placeholder:text-text-muted focus:border-primary outline-none transition-colors duration-state-change"
                 />
               </div>
 
@@ -335,25 +326,19 @@ export default function LoginRegisterPage() {
                 >
                   نام خانوادگی
                 </label>
-                <input
+                <Input
                   id="lastName"
                   type="text"
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
                   placeholder="مثلا احمدی"
-                  className="w-full h-12 px-4 rounded-md border border-border-subtle bg-surface-canvas text-body-md font-body text-text-primary placeholder:text-text-muted focus:border-primary outline-none transition-colors duration-state-change"
                 />
               </div>
             </div>
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-md bg-primary py-3 text-on-primary text-label-lg font-label hover:bg-primary-hover transition-colors duration-state-change disabled:opacity-60 cursor-pointer"
-            >
-              {loading ? <Loader2 size={18} className="animate-spin" /> : null}
+            <Button type="submit" loading={loading}>
               تکمیل ثبت‌نام
-            </button>
+            </Button>
 
             <button
               type="button"
