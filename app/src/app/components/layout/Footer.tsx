@@ -175,7 +175,7 @@ export function Footer() {
       dir="rtl"
       className="mt-12 border-t border-border-subtle bg-surface-card"
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-10 lg:pt-14">
+      <div className="container-page pt-10 lg:pt-14">
         {/* brand and links */}
         <div className="flex flex-col gap-8 lg:grid lg:grid-cols-12 lg:gap-10">
           {/* brand and contact */}

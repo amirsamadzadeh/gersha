@@ -29,7 +29,7 @@ const cups: Cup[] = [
 
 export const ShopByCup = () => {
   return (
-    <section id="by-cup" className="max-w-7xl mx-auto px-6 lg:px-8 space-y-6 mt-10">
+    <section id="by-cup" className="container-page space-y-6 mt-10">
       {/* caption */}
       <div className="flex items-end justify-between gap-4">
         <h2 className="text-md font-bold sm:text-lg text-text-primary whitespace-nowrap">

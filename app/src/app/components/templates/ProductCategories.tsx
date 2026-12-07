@@ -41,7 +41,7 @@ const categories: Category[] = [
 
 export const ProductCategories = () => {
   return (
-    <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-6 mt-10">
+    <div className="container-page space-y-6 mt-10">
       {/* caption */}
       <div className="flex items-end justify-between ">
         <h2 className="text-md font-bold sm:text-lg text-text-primary whitespace-nowrap">

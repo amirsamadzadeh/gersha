@@ -146,7 +146,7 @@ export function SearchBar() {
         <form
           onSubmit={handleSubmit}
           dir="rtl"
-          className="w-full h-full px-4 lg:px-8 flex items-center gap-3 lg:grid lg:grid-cols-[1fr_minmax(0,42rem)_1fr] lg:gap-8"
+          className="container-page h-full flex items-center gap-3 lg:grid lg:grid-cols-[1fr_minmax(0,42rem)_1fr] lg:gap-8"
         >
           {/* logo (desktop only, same place as the navbar) */}
           <Link

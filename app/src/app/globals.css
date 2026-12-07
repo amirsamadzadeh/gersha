@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 0.5rem;
+  }
+}
 @theme inline {
   --font-sans: var(--font-vazirmatn), system-ui, sans-serif;
   --font-display: var(--font-vazirmatn), system-ui, sans-serif;

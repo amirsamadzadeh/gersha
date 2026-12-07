@@ -37,7 +37,7 @@ const values: Value[] = [
 
 export function ValueStrip() {
   return (
-    <div id="value-strip" className="max-w-7xl mx-auto px-6 lg:px-8 mt-12">
+    <div id="value-strip" className="container-page mt-10">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
         {values.map((value) => {
           const Icon = value.icon;
