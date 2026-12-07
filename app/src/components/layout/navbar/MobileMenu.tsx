@@ -143,7 +143,7 @@ export function MobileMenu({ user }: Props) {
               <div className="space-y-2">
                 <div className="flex items-center gap-3 rounded-lg bg-soft-tint p-3 text-on-soft-tint">
                   <User size={20} strokeWidth={1.75} />
-                  <span className="text-label-lg font-label">
+                  <span className="text-label-lg">
                     {user.name || "حساب کاربری"}
                   </span>
                 </div>
@@ -152,7 +152,7 @@ export function MobileMenu({ user }: Props) {
                   <Link
                     href={isAdmin ? "/control-panel" : "/dashboard"}
                     onClick={close}
-                    className="flex flex-1 items-center justify-center rounded-md border border-border-subtle py-2.5 text-label-lg font-label text-text-primary hover:border-primary transition-colors duration-state-change"
+                    className="flex flex-1 items-center justify-center rounded-md border border-border-subtle py-2.5 text-label-lg text-text-primary hover:border-primary transition-colors duration-state-change"
                   >
                     {isAdmin ? "داشبورد ادمین" : "داشبورد"}
                   </Link>
@@ -162,7 +162,7 @@ export function MobileMenu({ user }: Props) {
                   <form >
                     <button
                       type="submit"
-                      className="rounded-md border border-border-subtle px-5 py-2.5 text-label-lg font-label text-red-700 hover:bg-surface-muted transition-colors duration-state-change cursor-pointer"
+                      className="rounded-md border border-border-subtle px-5 py-2.5 text-label-lg text-red-700 hover:bg-surface-muted transition-colors duration-state-change cursor-pointer"
                     >
                       خروج
                     </button>
@@ -173,7 +173,7 @@ export function MobileMenu({ user }: Props) {
               <Link
                 href="/login-register"
                 onClick={close}
-                className="flex items-center justify-center gap-2 rounded-md bg-primary py-3 text-on-primary text-label-lg font-label hover:bg-primary-hover transition-colors duration-state-change"
+                className="flex items-center justify-center gap-2 rounded-md bg-primary py-3 text-on-primary text-label-lg hover:bg-primary-hover transition-colors duration-state-change"
               >
                 <User size={20} strokeWidth={1.75} />
                 ورود / ثبت نام
@@ -187,7 +187,7 @@ export function MobileMenu({ user }: Props) {
                   key={link.href}
                   href={link.href}
                   onClick={close}
-                  className="border-b border-border-subtle py-3 text-label-lg font-label text-text-primary hover:text-primary transition-colors duration-state-change"
+                  className="border-b border-border-subtle py-3 text-label-lg text-text-primary hover:text-primary transition-colors duration-state-change"
                 >
                   {link.title}
                 </Link>
@@ -206,7 +206,7 @@ export function MobileMenu({ user }: Props) {
                       type="button"
                       onClick={() => setOpenGroup(isOpen ? null : group.title)}
                       aria-expanded={isOpen}
-                      className={`flex w-full items-center justify-between py-3 text-label-lg font-label hover:text-primary transition-colors duration-state-change cursor-pointer ${isOpen ? "text-primary" : "text-text-primary"}`}
+                      className={`flex w-full items-center justify-between py-3 text-label-lg hover:text-primary transition-colors duration-state-change cursor-pointer ${isOpen ? "text-primary" : "text-text-primary"}`}
                     >
                       {group.title}
                       <ChevronDown
@@ -228,7 +228,7 @@ export function MobileMenu({ user }: Props) {
                               key={link.href}
                               href={link.href}
                               onClick={close}
-                              className="rounded-md px-3 py-2 text-body-md font-body text-text-secondary hover:bg-surface-muted hover:text-primary transition-colors duration-state-change"
+                              className="rounded-md px-3 py-2 text-body-md text-text-secondary hover:bg-surface-muted hover:text-primary transition-colors duration-state-change"
                             >
                               {link.title}
                             </Link>
@@ -245,7 +245,7 @@ export function MobileMenu({ user }: Props) {
                   key={link.href}
                   href={link.href}
                   onClick={close}
-                  className="border-b border-border-subtle py-3 text-label-lg font-label text-text-primary hover:text-primary transition-colors duration-state-change"
+                  className="border-b border-border-subtle py-3 text-label-lg text-text-primary hover:text-primary transition-colors duration-state-change"
                 >
                   {link.title}
                 </Link>
@@ -257,12 +257,12 @@ export function MobileMenu({ user }: Props) {
           <div className="space-y-3 border-t border-border-subtle p-4">
             <a
               href="tel:09194059217"
-              className="flex items-center gap-2 text-body-md font-body text-text-secondary hover:text-primary transition-colors duration-state-change"
+              className="flex items-center gap-2 text-body-md text-text-secondary hover:text-primary transition-colors duration-state-change"
             >
               <FaPhone size={18} strokeWidth={1.75} />
               <span dir="ltr">09194059217</span>
             </a>
-            <p className="text-caption font-caption text-text-secondary">
+            <p className="text-caption text-text-secondary">
               ساعت کاری: 09:00 الی 20:00
             </p>
 

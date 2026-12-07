@@ -16,14 +16,14 @@ export function FeaturedProducts() {
           {/* title */}
           <div className="space-y-3">
             {/* badge */}
-            <span className="inline-block px-3 py-1 rounded-full bg-surface-card/15 text-on-primary text-caption font-caption">
+            <span className="inline-block px-3 py-1 rounded-full bg-surface-card/15 text-on-primary text-caption">
               منتخب کارگاه
             </span>
 
-            <h1 className="text-headline-md font-headline text-on-primary text-balance">
+            <h1 className="text-headline-md text-on-primary text-balance">
               منتخب‌های کارگاه گرشا
             </h1>
-            <p className="text-body-md font-body text-on-primary/90">
+            <p className="text-body-md text-on-primary/90">
               پرفروش‌ترین محصولات گرشا
             </p>
           </div>
@@ -31,7 +31,7 @@ export function FeaturedProducts() {
           {/* button all products */}
           <Link
             href="/products"
-            className="inline-flex items-center justify-center w-full px-5 py-3 rounded-md bg-surface-card text-primary hover:bg-soft-tint text-label-lg font-label transition-colors duration-state-change"
+            className="inline-flex items-center justify-center w-full px-5 py-3 rounded-md bg-surface-card text-primary hover:bg-soft-tint text-label-lg transition-colors duration-state-change"
           >
             مشاهده همه محصولات
           </Link>
@@ -70,21 +70,21 @@ export function FeaturedProducts() {
                         fill
                         className="w-full h-full object-cover"
                       />
-                      <span className="absolute top-2.5 inset-s-2.5 px-2.5 py-0.5 rounded-full bg-surface-card/95 border border-border-subtle text-caption font-caption text-text-primary">
+                      <span className="absolute top-2.5 inset-s-2.5 px-2.5 py-0.5 rounded-full bg-surface-card/95 border border-border-subtle text-caption text-text-primary">
                         کاپ {product.cup} • {product.type}
                       </span>
                     </div>
-                    <h2 className="text-label-lg font-headline text-text-primary truncate">
+                    <h2 className="text-label-lg text-text-primary truncate">
                       {product.name}
                     </h2>
                   </div>
 
                   {/* price */}
                   <div className="space-y-2 pt-2 border-t border-border-subtle">
-                    <div className="text-price font-price text-text-primary tabular-nums">
+                    <div className="text-price text-text-primary tabular-nums">
                       {formatPrice(product.price)}
                     </div>
-                    <div className="px-2.5 py-1 rounded-full bg-snapppay-bg text-on-snapppay-bg text-caption font-caption text-center tabular-nums">
+                    <div className="px-2.5 py-1 rounded-full bg-snapppay-bg text-on-snapppay-bg text-caption text-center tabular-nums">
                       {formatInstallment(product.price)}
                     </div>
                   </div>

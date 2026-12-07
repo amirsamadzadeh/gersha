@@ -51,12 +51,12 @@ export function ValueStrip() {
               <Icon className={`size-6 shrink-0 ${value.iconColor}`} />
               <div className="space-y-1">
                 <div
-                  className={`text-label-lg font-label ${value.snapppay ? "text-on-snapppay-bg" : "text-text-primary"}`}
+                  className={`text-label-lg ${value.snapppay ? "text-on-snapppay-bg" : "text-text-primary"}`}
                 >
                   {value.title}
                 </div>
                 <p
-                  className={`text-caption font-caption ${value.snapppay ? "text-on-snapppay-bg" : "text-text-secondary"}`}
+                  className={`text-caption ${value.snapppay ? "text-on-snapppay-bg" : "text-text-secondary"}`}
                 >
                   {value.description}
                 </p>

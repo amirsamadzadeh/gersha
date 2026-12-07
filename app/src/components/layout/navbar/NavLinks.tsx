@@ -23,7 +23,7 @@ function LinksList({ isActive }: { isActive: (href: string) => boolean }) {
         <li key={link.title}>
           <Link
             href={link.href}
-            className={`text-label-lg font-label hover:text-primary transition-colors duration-state-change ${isActive(link.href) ? "text-primary" : "text-text-secondary"}`}
+            className={`text-label-lg hover:text-primary transition-colors duration-state-change ${isActive(link.href) ? "text-primary" : "text-text-secondary"}`}
           >
             {link.title}
           </Link>

@@ -6,8 +6,8 @@ type InputProps = InputHTMLAttributes<HTMLInputElement> & {
 };
 
 const variants = {
-  default: "text-body-md font-body",
-  otp: "text-headline-sm font-headline text-center tracking-[0.5em]",
+  default: "text-body-md",
+  otp: "text-headline-sm text-center tracking-[0.5em]",
 };
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(

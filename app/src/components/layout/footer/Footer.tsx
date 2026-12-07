@@ -96,7 +96,7 @@ export function Footer() {
               />
             </Link>
 
-            <p className="max-w-sm text-body-md font-body text-text-secondary">
+            <p className="max-w-sm text-body-md text-text-secondary">
               {description}
             </p>
 
@@ -107,7 +107,7 @@ export function Footer() {
                 return (
                   <li
                     key={item.text}
-                    className="flex items-center gap-3 text-body-md font-body text-text-secondary"
+                    className="flex items-center gap-3 text-body-md text-text-secondary"
                   >
                     <Icon
                       size={18}
@@ -141,7 +141,7 @@ export function Footer() {
 
         {/* bottom bar */}
         <div className="mt-6 flex flex-col gap-6 py-6 lg:mt-10 lg:flex-row lg:items-center lg:justify-between lg:border-t lg:border-border-subtle">
-          <p className="order-last text-caption font-caption text-text-secondary lg:order-first">
+          <p className="order-last text-caption text-text-secondary lg:order-first">
             © {year} گرشا — تمامی حقوق محفوظ است.
           </p>
 

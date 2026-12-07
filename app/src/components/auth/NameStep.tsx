@@ -25,10 +25,10 @@ export function NameStep({
   return (
     <form onSubmit={onSubmit} className="space-y-5 text-center">
       <div className="space-y-1">
-        <h1 className="text-headline-sm font-headline text-text-primary">
+        <h1 className="text-headline-sm text-text-primary">
           چند لحظه دیگر تا ورود
         </h1>
-        <p className="text-body-md font-body text-text-secondary">
+        <p className="text-body-md text-text-secondary">
           اسمت رو بهمون بگو تا تجربه بهتری برات بسازیم
         </p>
       </div>
@@ -37,7 +37,7 @@ export function NameStep({
         <div className="space-y-2">
           <label
             htmlFor="firstName"
-            className="block text-label-lg font-label text-text-primary"
+            className="block text-label-lg text-text-primary"
           >
             نام
           </label>
@@ -54,7 +54,7 @@ export function NameStep({
         <div className="space-y-2">
           <label
             htmlFor="lastName"
-            className="block text-label-lg font-label text-text-primary"
+            className="block text-label-lg text-text-primary"
           >
             نام خانوادگی
           </label>
@@ -75,7 +75,7 @@ export function NameStep({
       <button
         type="button"
         onClick={onSkip}
-        className="flex w-full items-center justify-center gap-1 text-label-lg font-label text-text-secondary hover:text-text-primary transition-colors duration-state-change cursor-pointer"
+        className="flex w-full items-center justify-center gap-1 text-label-lg text-text-secondary hover:text-text-primary transition-colors duration-state-change cursor-pointer"
       >
         فعلا رد کن
         <ChevronRight size={16} />

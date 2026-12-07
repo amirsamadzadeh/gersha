@@ -8,12 +8,12 @@ export const ProductCategories = () => {
     <div className="container-page space-y-6 mt-10">
       {/* caption */}
       <div className="flex items-end justify-between ">
-        <h2 className="text-headline-sm font-headline text-text-primary whitespace-nowrap">
+        <h2 className="text-headline-sm text-text-primary whitespace-nowrap">
           دسته‌بندی محصولات
         </h2>
         <Link
           href="/products"
-          className="text-label-lg font-label text-primary hover:text-primary-hover transition-colors duration-state-change whitespace-nowrap"
+          className="text-label-lg text-primary hover:text-primary-hover transition-colors duration-state-change whitespace-nowrap"
         >
           مشاهده همه محصولات
         </Link>
@@ -34,7 +34,7 @@ export const ProductCategories = () => {
                 className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-surface-enter"
               />
             </div>
-            <div className="text-label-lg font-headline text-text-primary">
+            <div className="text-label-lg text-text-primary">
               {category.title}
             </div>
           </Link>

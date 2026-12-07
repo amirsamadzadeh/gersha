@@ -119,11 +119,11 @@ export function CartSlider() {
           {/* header */}
           <div className="flex items-center justify-between border-b border-border-subtle p-4">
             <div className="flex items-center gap-2">
-              <h2 className="text-headline-sm font-headline text-text-primary">
+              <h2 className="text-headline-sm text-text-primary">
                 سبد خرید
               </h2>
               {count > 0 ? (
-                <span className="text-caption font-caption text-text-secondary">
+                <span className="text-caption text-text-secondary">
                   ({count.toLocaleString("fa-IR")} کالا)
                 </span>
               ) : null}
@@ -159,17 +159,17 @@ export function CartSlider() {
                     </Link>
 
                     <div className="min-w-0">
-                      <p className="truncate text-label-lg font-label text-text-primary">
+                      <p className="truncate text-label-lg text-text-primary">
                         {product.name}
                       </p>
-                      <p className="mt-1 text-caption font-caption text-text-secondary">
+                      <p className="mt-1 text-caption text-text-secondary">
                         عدد {product.quantity.toLocaleString("fa-IR")}
                       </p>
                     </div>
 
-                    <span className="whitespace-nowrap text-label-lg font-label text-text-primary tabular-nums">
+                    <span className="whitespace-nowrap text-label-lg text-text-primary tabular-nums">
                       {product.price.toLocaleString("fa-IR")}
-                      <span className="mr-1 text-caption font-caption text-text-secondary">
+                      <span className="mr-1 text-caption text-text-secondary">
                         تومان
                       </span>
                     </span>
@@ -180,10 +180,10 @@ export function CartSlider() {
               {/* total and continue button */}
               <div className="space-y-3 border-t border-border-subtle p-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-label-lg font-label text-text-secondary">
+                  <span className="text-label-lg text-text-secondary">
                     جمع کل
                   </span>
-                  <span className="text-price font-price text-text-primary tabular-nums">
+                  <span className="text-price text-text-primary tabular-nums">
                     {total.toLocaleString("fa-IR")} تومان
                   </span>
                 </div>
@@ -191,7 +191,7 @@ export function CartSlider() {
                 <Link
                   href="/cart"
                   onClick={close}
-                  className="flex w-full items-center justify-center gap-2 rounded-md bg-primary py-3 text-on-primary text-label-lg font-label hover:bg-primary-hover transition-colors duration-state-change"
+                  className="flex w-full items-center justify-center gap-2 rounded-md bg-primary py-3 text-on-primary text-label-lg hover:bg-primary-hover transition-colors duration-state-change"
                 >
                   ادامه خرید
                   <IoIosArrowBack />
@@ -206,10 +206,10 @@ export function CartSlider() {
               </span>
 
               <div className="space-y-1">
-                <h3 className="text-headline-sm font-headline text-text-primary">
+                <h3 className="text-headline-sm text-text-primary">
                   سبد خرید خالی است
                 </h3>
-                <p className="text-body-md font-body text-text-secondary">
+                <p className="text-body-md text-text-secondary">
                   هنوز محصولی به سبد خرید اضافه نکرده‌اید.
                 </p>
               </div>
@@ -217,7 +217,7 @@ export function CartSlider() {
               <Link
                 href="/products"
                 onClick={close}
-                className="rounded-md border border-primary px-6 py-3 text-primary text-label-lg font-label hover:bg-soft-tint transition-colors duration-state-change"
+                className="rounded-md border border-primary px-6 py-3 text-primary text-label-lg hover:bg-soft-tint transition-colors duration-state-change"
               >
                 مشاهده محصولات
               </Link>

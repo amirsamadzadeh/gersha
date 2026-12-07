@@ -15,7 +15,7 @@ export function Button({
   return (
     <button
       disabled={loading || disabled}
-      className={`flex w-full items-center justify-center gap-2 rounded-md bg-primary py-3 text-on-primary text-label-lg font-label hover:bg-primary-hover transition-colors duration-state-change disabled:opacity-60 cursor-pointer ${className}`}
+      className={`flex w-full items-center justify-center gap-2 rounded-md bg-primary py-3 text-on-primary text-label-lg hover:bg-primary-hover transition-colors duration-state-change disabled:opacity-60 cursor-pointer ${className}`}
       {...props}
     >
       {loading ? <Loader2 size={18} className="animate-spin" /> : null}

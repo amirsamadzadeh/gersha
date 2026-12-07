@@ -10,12 +10,6 @@
 }
 @theme inline {
   --font-sans: var(--font-vazirmatn), system-ui, sans-serif;
-  --font-display: var(--font-vazirmatn), system-ui, sans-serif;
-  --font-headline: var(--font-vazirmatn), system-ui, sans-serif;
-  --font-body: var(--font-vazirmatn), system-ui, sans-serif;
-  --font-label: var(--font-vazirmatn), system-ui, sans-serif;
-  --font-caption: var(--font-vazirmatn), system-ui, sans-serif;
-  --font-price: var(--font-vazirmatn), system-ui, sans-serif;
 
   --color-canvas: #fcf9fb;
   --color-surface-canvas: #fcf9fb;
@@ -44,9 +38,9 @@
   --color-snapppay-bg: #eef4f9;
   --color-on-snapppay-bg: #2b5b84;
 
-  --color-out-of-stock: #b43b4c;
   --color-danger: #b43b4c;
   --color-on-danger: #ffffff;
+  --color-out-of-stock: var(--color-danger);
 
   --color-swatch-plum: #861473;
   --color-swatch-black: #1e1b18;
@@ -89,7 +83,6 @@
 @utility duration-surface-enter {
   transition-duration: 350ms;
 }
-
 .material-symbols-outlined {
   font-variation-settings:
     "FILL" 0,

@@ -40,7 +40,7 @@ export function LoginForm() {
           {steps.map((item) => (
             <span
               key={item.key}
-              className={`text-caption font-caption px-3 py-1 rounded-full whitespace-nowrap ${
+              className={`text-caption px-3 py-1 rounded-full whitespace-nowrap ${
                 item.key === auth.step
                   ? "bg-soft-tint text-on-soft-tint"
                   : "bg-surface-muted text-text-secondary"

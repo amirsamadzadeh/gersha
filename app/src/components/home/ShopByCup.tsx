@@ -57,12 +57,12 @@ export const ShopByCup = () => {
           >
             <div className="space-y-0.5">
               <div
-                className={`text-headline-sm font-headline ${cup.highlight ? "text-on-soft-tint" : "text-text-primary"}`}
+                className={`text-headline-sm ${cup.highlight ? "text-on-soft-tint" : "text-text-primary"}`}
               >
                 {cup.name}
               </div>
               <div
-                className={`text-caption font-caption ${cup.highlight ? "text-on-soft-tint" : "text-text-secondary"}`}
+                className={`text-caption ${cup.highlight ? "text-on-soft-tint" : "text-text-secondary"}`}
               >
                 {cup.description}
               </div>

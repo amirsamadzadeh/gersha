@@ -177,7 +177,7 @@ export function SearchBar() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="جستجوی محصول، دسته‌بندی یا کاپ..."
-                className="w-full bg-transparent text-body-md font-body text-text-primary placeholder:text-text-secondary outline-none"
+                className="w-full bg-transparent text-body-md text-text-primary placeholder:text-text-secondary outline-none"
               />
             </div>
 
@@ -200,10 +200,10 @@ export function SearchBar() {
                           height={48}
                           className="h-12 w-12 shrink-0 rounded-md object-cover"
                         />
-                        <p className="min-w-0 flex-1 truncate text-label-lg font-label text-text-primary">
+                        <p className="min-w-0 flex-1 truncate text-label-lg text-text-primary">
                           {product.name}
                         </p>
-                        <span className="whitespace-nowrap text-caption font-caption text-text-secondary tabular-nums">
+                        <span className="whitespace-nowrap text-caption text-text-secondary tabular-nums">
                           {product.price.toLocaleString("fa-IR")} تومان
                         </span>
                       </Link>
@@ -213,14 +213,14 @@ export function SearchBar() {
                     <Link
                       href={`/products?search=${encodeURIComponent(debouncedQuery.trim())}`}
                       onClick={close}
-                      className="mt-1 flex items-center justify-center gap-1 border-t border-border-subtle pt-3 pb-1 text-label-lg font-label text-primary hover:text-primary-hover transition-colors duration-state-change"
+                      className="mt-1 flex items-center justify-center gap-1 border-t border-border-subtle pt-3 pb-1 text-label-lg text-primary hover:text-primary-hover transition-colors duration-state-change"
                     >
                       مشاهده همه نتایج «{debouncedQuery.trim()}»
                       <ChevronLeft size={18} />
                     </Link>
                   </>
                 ) : (
-                  <p className="p-4 text-center text-body-md font-body text-text-secondary">
+                  <p className="p-4 text-center text-body-md text-text-secondary">
                     محصولی با این عنوان پیدا نشد.
                   </p>
                 )}
@@ -230,7 +230,7 @@ export function SearchBar() {
             {/* popular searches */}
             {!hasQuery ? (
               <div className="absolute inset-x-0 top-full z-50 mt-2 space-y-3 rounded-lg border border-border-subtle bg-surface-card p-4 text-right shadow-lg">
-                <p className="text-caption font-caption text-text-secondary">
+                <p className="text-caption text-text-secondary">
                   جستجوهای پرطرفدار
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -239,7 +239,7 @@ export function SearchBar() {
                       key={item}
                       href={`/products?search=${encodeURIComponent(item)}`}
                       onClick={close}
-                      className="rounded-full border border-border-subtle px-3 py-1 text-caption font-caption text-text-primary hover:border-primary hover:text-primary transition-colors duration-state-change"
+                      className="rounded-full border border-border-subtle px-3 py-1 text-caption text-text-primary hover:border-primary hover:text-primary transition-colors duration-state-change"
                     >
                       {item}
                     </Link>

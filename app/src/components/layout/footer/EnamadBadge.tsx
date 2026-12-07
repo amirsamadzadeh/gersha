@@ -8,7 +8,7 @@ export function EnamadBadge() {
     if (process.env.NODE_ENV !== "development") return null;
 
     return (
-      <div className="flex h-20 w-20 items-center justify-center rounded-lg border border-dashed border-border-subtle p-2 text-center text-caption font-caption text-text-secondary">
+      <div className="flex h-20 w-20 items-center justify-center rounded-lg border border-dashed border-border-subtle p-2 text-center text-caption text-text-secondary">
         جای نماد اینماد
       </div>
     );

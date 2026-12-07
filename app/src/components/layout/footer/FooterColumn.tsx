@@ -25,7 +25,7 @@ export function FooterColumn({ group }: { group: LinkGroup }) {
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
-        className={`flex w-full items-center justify-between py-3 text-label-lg font-label transition-colors duration-state-change cursor-pointer lg:pointer-events-none lg:cursor-default lg:py-0 lg:pb-4 lg:text-text-primary ${open ? "text-primary" : "text-text-primary"}`}
+        className={`flex w-full items-center justify-between py-3 text-label-lg transition-colors duration-state-change cursor-pointer lg:pointer-events-none lg:cursor-default lg:py-0 lg:pb-4 lg:text-text-primary ${open ? "text-primary" : "text-text-primary"}`}
       >
         {group.title}
         <ChevronDown
@@ -47,7 +47,7 @@ export function FooterColumn({ group }: { group: LinkGroup }) {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-body-md font-body text-text-secondary hover:text-primary transition-colors duration-state-change"
+                className="text-body-md text-text-secondary hover:text-primary transition-colors duration-state-change"
               >
                 {link.title}
               </Link>

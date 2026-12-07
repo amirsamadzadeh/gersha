@@ -21,10 +21,10 @@ export function PhoneStep({
   return (
     <form onSubmit={onSubmit} className="space-y-5 text-center">
       <div className="space-y-1">
-        <h1 className="text-headline-sm font-headline text-text-primary">
+        <h1 className="text-headline-sm text-text-primary">
           ورود یا ثبت‌نام در گرشا
         </h1>
-        <p className="text-body-md font-body text-text-secondary">
+        <p className="text-body-md text-text-secondary">
           شماره موبایل خود را وارد کنید
         </p>
       </div>
@@ -32,7 +32,7 @@ export function PhoneStep({
       <div className="space-y-2 text-right">
         <label
           htmlFor="phone"
-          className="block text-label-lg font-label text-text-primary"
+          className="block text-label-lg text-text-primary"
         >
           شماره موبایل
         </label>
@@ -48,7 +48,7 @@ export function PhoneStep({
           className="text-center"
         />
         {error ? (
-          <p className="text-caption font-caption text-danger">{error}</p>
+          <p className="text-caption text-danger">{error}</p>
         ) : null}
       </div>
 
@@ -56,7 +56,7 @@ export function PhoneStep({
         دریافت کد تایید
       </Button>
 
-      <p className="text-caption font-caption text-text-secondary">
+      <p className="text-caption text-text-secondary">
         ورود شما به معنای پذیرش{" "}
         <Link href="/terms" className="text-primary hover:text-primary-hover">
           قوانین گرشا

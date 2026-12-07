@@ -32,10 +32,10 @@ export function OtpStep({
   return (
     <form onSubmit={onSubmit} className="space-y-5 text-center">
       <div className="space-y-1">
-        <h1 className="text-headline-sm font-headline text-text-primary">
+        <h1 className="text-headline-sm text-text-primary">
           کد تایید را وارد کنید
         </h1>
-        <p className="text-body-md font-body text-text-secondary">
+        <p className="text-body-md text-text-secondary">
           کد ۴ رقمی به شماره{" "}
           <span dir="ltr" className="inline-block">
             {phone}
@@ -65,7 +65,7 @@ export function OtpStep({
           placeholder="----"
         />
         {error ? (
-          <p className="text-caption font-caption text-danger">{error}</p>
+          <p className="text-caption text-danger">{error}</p>
         ) : null}
       </div>
 
@@ -77,7 +77,7 @@ export function OtpStep({
         type="button"
         onClick={onResend}
         disabled={resendTimer > 0}
-        className="text-caption font-caption text-primary hover:text-primary-hover disabled:text-text-secondary disabled:cursor-not-allowed cursor-pointer"
+        className="text-caption text-primary hover:text-primary-hover disabled:text-text-secondary disabled:cursor-not-allowed cursor-pointer"
       >
         {resendTimer > 0
           ? `ارسال مجدد کد (${resendTimer.toLocaleString("fa-IR")} ثانیه)`
