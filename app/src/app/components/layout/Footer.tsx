@@ -9,6 +9,7 @@ import type { LucideIcon } from "lucide-react";
 import { FaInstagram } from "react-icons/fa6";
 import { RiTelegram2Fill, RiTwitterXLine } from "react-icons/ri";
 import ScrollToTop from "@/app/utils/ScrollToTop";
+import { categories } from "@/data/categories";
 
 type FooterLink = {
   title: string;
@@ -37,16 +38,12 @@ const description =
 
 const linkGroups: LinkGroup[] = [
   {
-    title: "دسته‌بندی محصولات",
-    links: [
-      { title: "فنردار", href: "/products?category=underwire" },
-      { title: "بدون فنر", href: "/products?category=wireless" },
-      { title: "پرسی (بدون درز)", href: "/products?category=seamless" },
-      { title: "اسفنجی", href: "/products?category=padded" },
-      { title: "توری و دانتل", href: "/products?category=lace" },
-      { title: "سوتین ست", href: "/products?category=sets" },
-    ],
-  },
+  title: "دسته‌بندی محصولات",
+  links: categories.map((category) => ({
+    title: category.title,
+    href: `/products?category=${category.slug}`,
+  })
+  )},
   {
     title: "راهنمای خرید",
     links: [
