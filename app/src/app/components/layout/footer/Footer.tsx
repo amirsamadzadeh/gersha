@@ -1,25 +1,15 @@
-"use client";
-
-import { useState } from "react";
 import type { ComponentType } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { FaInstagram } from "react-icons/fa6";
 import { RiTelegram2Fill, RiTwitterXLine } from "react-icons/ri";
 import ScrollToTop from "@/app/utils/ScrollToTop";
 import { categories } from "@/data/categories";
-
-type FooterLink = {
-  title: string;
-  href: string;
-};
-
-type LinkGroup = {
-  title: string;
-  links: FooterLink[];
-};
+import { FooterColumn } from "./FooterColumn";
+import type { LinkGroup } from "./FooterColumn";
+import { EnamadBadge } from "./EnamadBadge";
 
 type ContactItem = {
   icon: LucideIcon;
@@ -38,12 +28,12 @@ const description =
 
 const linkGroups: LinkGroup[] = [
   {
-  title: "دسته‌بندی محصولات",
-  links: categories.map((category) => ({
-    title: category.title,
-    href: `/products?category=${category.slug}`,
-  })
-  )},
+    title: "دسته‌بندی محصولات",
+    links: categories.map((category) => ({
+      title: category.title,
+      href: `/products?category=${category.slug}`,
+    })),
+  },
   {
     title: "راهنمای خرید",
     links: [
@@ -84,85 +74,6 @@ const socials: Social[] = [
   { label: "تلگرام", href: "#", icon: RiTelegram2Fill },
   { label: "ایکس", href: "#", icon: RiTwitterXLine },
 ];
-
-// accordion on mobile, plain column on desktop
-function FooterColumn({ group }: { group: LinkGroup }) {
-  const [open, setOpen] = useState<boolean>(false);
-
-  return (
-    <div className="border-b border-border-subtle lg:border-b-0">
-      {/* title */}
-      <button
-        type="button"
-        onClick={() => setOpen((prev) => !prev)}
-        aria-expanded={open}
-        className={`flex w-full items-center justify-between py-3 text-label-lg font-label transition-colors duration-state-change cursor-pointer lg:pointer-events-none lg:cursor-default lg:py-0 lg:pb-4 lg:text-text-primary ${open ? "text-primary" : "text-text-primary"}`}
-      >
-        {group.title}
-        <ChevronDown
-          size={18}
-          strokeWidth={1.75}
-          className={`transition-transform duration-300 lg:hidden ${open ? "rotate-180" : ""}`}
-        />
-      </button>
-
-      {/* links */}
-      <div
-        className={`grid transition-[grid-template-rows] duration-300 lg:grid-rows-[1fr] ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
-      >
-        <div
-          className={`overflow-hidden transition-[visibility] duration-300 lg:visible ${open ? "visible" : "invisible"}`}
-        >
-          <div className="flex flex-col gap-2.5 pb-4 lg:pb-0">
-            {group.links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-body-md font-body text-text-secondary hover:text-primary transition-colors duration-state-change"
-              >
-                {link.title}
-              </Link>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// official enamad badge (set the ids in .env.local after you get them)
-function EnamadBadge() {
-  const id = process.env.NEXT_PUBLIC_ENAMAD_ID;
-  const code = process.env.NEXT_PUBLIC_ENAMAD_CODE;
-
-  if (!id || !code) {
-    // placeholder only while developing
-    if (process.env.NODE_ENV !== "development") return null;
-
-    return (
-      <div className="flex h-20 w-20 items-center justify-center rounded-lg border border-dashed border-border-subtle p-2 text-center text-caption font-caption text-text-secondary">
-        جای نماد اینماد
-      </div>
-    );
-  }
-
-  return (
-    <a
-      referrerPolicy="origin"
-      target="_blank"
-      rel="noopener"
-      href={`https://trustseal.enamad.ir/?id=${id}&Code=${code}`}
-    >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        referrerPolicy="origin"
-        src={`https://trustseal.enamad.ir/logo.aspx?id=${id}&Code=${code}`}
-        alt="نماد اعتماد الکترونیکی"
-        className="h-20 w-auto cursor-pointer"
-      />
-    </a>
-  );
-}
 
 export function Footer() {
   const year = new Date().toLocaleDateString("fa-IR", { year: "numeric" });
