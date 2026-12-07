@@ -2,11 +2,11 @@
 import Link from "next/link";
 import Image from "next/image";
 import { NavLinks } from "./NavLinks";
-import { SearchBar } from "../ui/home/SearchBar";
-import CartSection from "../templates/Navbar/CartSection";
-import { UserSection } from "../templates/Navbar/UserSection";
-import { CartSlider } from "../templates/Navbar/CartSlider";
-import { MobileMenu } from "../ui/home/MobileMenu";
+import { SearchBar } from "./SearchBar";
+import CartSection from "./CartSection";
+import { UserSection } from "./UserSection";
+import { CartSlider } from "./CartSlider";
+import { MobileMenu } from "./MobileMenu";
 
 
 
