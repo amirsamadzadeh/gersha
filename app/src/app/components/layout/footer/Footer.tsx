@@ -5,7 +5,7 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { FaInstagram } from "react-icons/fa6";
 import { RiTelegram2Fill, RiTwitterXLine } from "react-icons/ri";
-import ScrollToTop from "@/app/utils/ScrollToTop";
+import ScrollToTop from "@/app/components/ui/ScrollToTop";
 import { categories } from "@/data/categories";
 import { FooterColumn } from "./FooterColumn";
 import type { LinkGroup } from "./FooterColumn";
