@@ -5,14 +5,13 @@ import type { FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ChevronRight } from "lucide-react";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
+import { PhoneStep } from "@/components/auth/PhoneStep";
+import { OtpStep, OTP_LENGTH } from "@/components/auth/OtpStep";
+import { NameStep } from "@/components/auth/NameStep";
 
 type Step = "phone" | "otp" | "name";
 
-const OTP_LENGTH = 4;
 const RESEND_SECONDS = 60;
 
 // convert persian/arabic digits to english (users often type with mobile keyboard)
@@ -182,173 +181,41 @@ export default function LoginRegisterPage() {
           ))}
         </div>
 
-        {/* phone step */}
         {step === "phone" ? (
-          <form onSubmit={handleSendOtp} className="space-y-5 text-center">
-            <div className="space-y-1">
-              <h1 className="text-headline-sm font-headline text-text-primary">
-                ورود یا ثبت‌نام در گرشا
-              </h1>
-              <p className="text-body-md font-body text-text-secondary">
-                شماره موبایل خود را وارد کنید
-              </p>
-            </div>
-
-            <div className="space-y-2 text-right">
-              <label
-                htmlFor="phone"
-                className="block text-label-lg font-label text-text-primary"
-              >
-                شماره موبایل
-              </label>
-              <Input
-                id="phone"
-                type="tel"
-                inputMode="numeric"
-                dir="ltr"
-                autoFocus
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="0912 345 6789"
-                className="text-center"
-              />
-              {error ? (
-                <p className="text-caption font-caption text-danger">{error}</p>
-              ) : null}
-            </div>
-
-            <Button type="submit" loading={loading}>
-              دریافت کد تایید
-            </Button>
-
-            <p className="text-caption font-caption text-text-secondary">
-              ورود شما به معنای پذیرش{" "}
-              <Link href="/terms" className="text-primary hover:text-primary-hover">
-                قوانین گرشا
-              </Link>{" "}
-              است.
-            </p>
-          </form>
+          <PhoneStep
+            phone={phone}
+            error={error}
+            loading={loading}
+            onPhoneChange={setPhone}
+            onSubmit={handleSendOtp}
+          />
         ) : null}
 
-        {/* otp step */}
         {step === "otp" ? (
-          <form onSubmit={handleVerifyOtp} className="space-y-5 text-center">
-            <div className="space-y-1">
-              <h1 className="text-headline-sm font-headline text-text-primary">
-                کد تایید را وارد کنید
-              </h1>
-              <p className="text-body-md font-body text-text-secondary">
-                کد ۴ رقمی به شماره{" "}
-                <span dir="ltr" className="inline-block">
-                  {phone}
-                </span>{" "}
-                پیامک شد.{" "}
-                <button
-                  type="button"
-                  onClick={handleEditPhone}
-                  className="text-primary hover:text-primary-hover cursor-pointer"
-                >
-                  ویرایش شماره
-                </button>
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              <Input
-                ref={otpInputRef}
-                variant="otp"
-                type="tel"
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                dir="ltr"
-                maxLength={OTP_LENGTH}
-                value={otp}
-                onChange={(e) => setOtp(e.target.value)}
-                placeholder="----"
-              />
-              {error ? (
-                <p className="text-caption font-caption text-danger">{error}</p>
-              ) : null}
-            </div>
-
-            <Button type="submit" loading={loading}>
-              تایید و ورود
-            </Button>
-
-            <button
-              type="button"
-              onClick={handleResend}
-              disabled={resendTimer > 0}
-              className="text-caption font-caption text-primary hover:text-primary-hover disabled:text-text-secondary disabled:cursor-not-allowed cursor-pointer"
-            >
-              {resendTimer > 0
-                ? `ارسال مجدد کد (${resendTimer.toLocaleString("fa-IR")} ثانیه)`
-                : "ارسال مجدد کد"}
-            </button>
-          </form>
+          <OtpStep
+            phone={phone}
+            otp={otp}
+            error={error}
+            loading={loading}
+            resendTimer={resendTimer}
+            inputRef={otpInputRef}
+            onOtpChange={setOtp}
+            onSubmit={handleVerifyOtp}
+            onResend={handleResend}
+            onEditPhone={handleEditPhone}
+          />
         ) : null}
 
-        {/* name step (new users only) */}
         {step === "name" ? (
-          <form onSubmit={handleCompleteProfile} className="space-y-5 text-center">
-            <div className="space-y-1">
-              <h1 className="text-headline-sm font-headline text-text-primary">
-                چند لحظه دیگر تا ورود
-              </h1>
-              <p className="text-body-md font-body text-text-secondary">
-                اسمت رو بهمون بگو تا تجربه بهتری برات بسازیم
-              </p>
-            </div>
-
-            <div className="space-y-3 text-right">
-              <div className="space-y-2">
-                <label
-                  htmlFor="firstName"
-                  className="block text-label-lg font-label text-text-primary"
-                >
-                  نام
-                </label>
-                <Input
-                  id="firstName"
-                  type="text"
-                  autoFocus
-                  value={firstName}
-                  onChange={(e) => setFirstName(e.target.value)}
-                  placeholder="مثلا نگار"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <label
-                  htmlFor="lastName"
-                  className="block text-label-lg font-label text-text-primary"
-                >
-                  نام خانوادگی
-                </label>
-                <Input
-                  id="lastName"
-                  type="text"
-                  value={lastName}
-                  onChange={(e) => setLastName(e.target.value)}
-                  placeholder="مثلا احمدی"
-                />
-              </div>
-            </div>
-
-            <Button type="submit" loading={loading}>
-              تکمیل ثبت‌نام
-            </Button>
-
-            <button
-              type="button"
-              onClick={handleSkipName}
-              className="flex w-full items-center justify-center gap-1 text-label-lg font-label text-text-secondary hover:text-text-primary transition-colors duration-state-change cursor-pointer"
-            >
-              فعلا رد کن
-              <ChevronRight size={16} />
-            </button>
-          </form>
+          <NameStep
+            firstName={firstName}
+            lastName={lastName}
+            loading={loading}
+            onFirstNameChange={setFirstName}
+            onLastNameChange={setLastName}
+            onSubmit={handleCompleteProfile}
+            onSkip={handleSkipName}
+          />
         ) : null}
       </div>
     </div>
