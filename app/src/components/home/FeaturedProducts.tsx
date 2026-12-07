@@ -1,6 +1,6 @@
 "use client";
-
 import Link from "next/link";
+import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import "swiper/css";
@@ -64,9 +64,10 @@ export function FeaturedProducts() {
                   {/* image and title */}
                   <div className="space-y-3">
                     <div className="relative aspect-3/4 w-full overflow-hidden rounded-md bg-surface-muted border border-border-subtle">
-                      <img
+                      <Image
                         src={product.img}
                         alt={product.name}
+                        fill
                         className="w-full h-full object-cover"
                       />
                       <span className="absolute top-2.5 inset-s-2.5 px-2.5 py-0.5 rounded-full bg-surface-card/95 border border-border-subtle text-caption font-caption text-text-primary">
