@@ -80,7 +80,6 @@ export function Footer() {
 
   return (
     <footer
-      dir="rtl"
       className="mt-12 border-t border-border-subtle bg-surface-card"
     >
       <div className="container-page pt-10 lg:pt-14">

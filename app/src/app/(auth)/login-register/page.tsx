@@ -165,7 +165,7 @@ export default function LoginRegisterPage() {
         </Link>
 
         {/* step pills */}
-        <div dir="rtl" className="flex items-center justify-center gap-2">
+        <div className="flex items-center justify-center gap-2">
           {steps.map((item) => (
             <span
               key={item.key}
@@ -182,7 +182,7 @@ export default function LoginRegisterPage() {
 
         {/* phone step */}
         {step === "phone" ? (
-          <form dir="rtl" onSubmit={handleSendOtp} className="space-y-5 text-center">
+          <form onSubmit={handleSendOtp} className="space-y-5 text-center">
             <div className="space-y-1">
               <h1 className="text-headline-sm font-headline text-text-primary">
                 ورود یا ثبت‌نام در گرشا
@@ -236,7 +236,7 @@ export default function LoginRegisterPage() {
 
         {/* otp step */}
         {step === "otp" ? (
-          <form dir="rtl" onSubmit={handleVerifyOtp} className="space-y-5 text-center">
+          <form onSubmit={handleVerifyOtp} className="space-y-5 text-center">
             <div className="space-y-1">
               <h1 className="text-headline-sm font-headline text-text-primary">
                 کد تایید را وارد کنید
@@ -299,7 +299,7 @@ export default function LoginRegisterPage() {
 
         {/* name step (new users only) */}
         {step === "name" ? (
-          <form dir="rtl" onSubmit={handleCompleteProfile} className="space-y-5 text-center">
+          <form onSubmit={handleCompleteProfile} className="space-y-5 text-center">
             <div className="space-y-1">
               <h1 className="text-headline-sm font-headline text-text-primary">
                 چند لحظه دیگر تا ورود
