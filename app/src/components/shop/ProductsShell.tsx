@@ -87,7 +87,7 @@ export function ProductsShell({
           </button>
 
           {/* active filters */}
-          <div className="order-3 w-full empty:hidden lg:order-none lg:w-auto lg:flex-1">
+          <div className="order-3 w-full empty:hidden lg:order-0 lg:w-auto lg:flex-1">
             <ActiveFilterChips
               filters={filters}
               categoryTitle={categoryTitle}
