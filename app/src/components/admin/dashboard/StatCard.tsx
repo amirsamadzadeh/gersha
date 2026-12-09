@@ -53,14 +53,20 @@ export function StatCard({
         />
       </div>
 
-      <p
-        className={`text-headline-md tabular-nums ${snapp ? "text-on-snapppay-bg" : "text-text-primary"}`}
-      >
-        {value}
-        {unit ? (
-          <span className="ms-1.5 text-label-lg font-normal">{unit}</span>
-        ) : null}
-      </p>
+      
+         <p
+            className={`flex flex-wrap items-center  text-lg sm:text-headline-md lg:text-base lg:flex-nowrap leading-[1.35] font-bold tabular-nums ${
+    snapp ? "text-on-snapppay-bg" : "text-text-primary"
+  }`}
+>
+  {value}
+  {unit ? (
+    <span className="ms-1 text-xs sm:ms-1.5 sm:text-label-lg font-normal">
+      {unit}
+    </span>
+  ) : null}
+</p>
+
 
       {note ? (
         <p
