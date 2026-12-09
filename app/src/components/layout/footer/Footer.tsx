@@ -55,7 +55,7 @@ const linkGroups: LinkGroup[] = [
   {
     title: "حساب کاربری",
     links: [
-      { title: "ورود یا ثبت‌نام", href: "/login" },
+      { title: "ورود یا ثبت‌نام", href: "/login-register" },
       { title: "سبد خرید", href: "/cart" },
     ],
   },
