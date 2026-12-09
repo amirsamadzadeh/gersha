@@ -4,7 +4,7 @@ import { CreditCard, ShieldCheck } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { ProductPurchase } from "@/components/product/ProductPurchase";
-import { ProductAccordion } from "@/components/product/ProductAccordion";
+import { Accordion } from "@/components/ui/Accordion";
 import { ProductReviews } from "@/components/product/ProductReviews";
 import { categories } from "@/data/categories";
 import { getAllProductSlugs, getProductBySlug } from "@/data/product-detail";
@@ -216,7 +216,7 @@ export default async function ProductPage({ params }: PageProps) {
           </div>
 
           <div className="border-t border-border-subtle">
-            <ProductAccordion title="مشخصات پارچه و دوخت" defaultOpen>
+            <Accordion title="مشخصات پارچه و دوخت" defaultOpen>
               <p className="mb-3 text-body-md text-text-secondary">
                 {product.description}
               </p>
@@ -225,15 +225,15 @@ export default async function ProductPage({ params }: PageProps) {
                   <li key={spec}>{spec}</li>
                 ))}
               </ul>
-            </ProductAccordion>
+            </Accordion>
 
-            <ProductAccordion title="نحوه شست‌وشو و نگهداری">
+            <Accordion title="نحوه شست‌وشو و نگهداری">
               <ul className="list-disc space-y-1.5 ps-5 text-body-md text-text-secondary marker:text-primary">
                 {product.care.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-            </ProductAccordion>
+            </Accordion>
           </div>
         </div>
       </div>
