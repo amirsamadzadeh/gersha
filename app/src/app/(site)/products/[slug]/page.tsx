@@ -117,7 +117,7 @@ export default async function ProductPage({ params }: PageProps) {
   };
 
   return (
-    <main className="container-page pt-4 lg:pt-6">
+    <div className="container-page pt-4 lg:pt-6">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -239,6 +239,6 @@ export default async function ProductPage({ params }: PageProps) {
       </div>
 
       <ProductReviews reviews={product.reviews} />
-    </main>
+    </div>
   );
 }
