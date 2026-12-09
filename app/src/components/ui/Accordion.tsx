@@ -16,7 +16,11 @@ export function Accordion({
   children,
 }: AccordionProps) {
   return (
-    <details open={defaultOpen} className="group border-b border-border-subtle">
+    <details
+        open={defaultOpen}
+        suppressHydrationWarning
+        className="group border-b border-border-subtle"
+        >
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-4 [&::-webkit-details-marker]:hidden">
         <Heading className="text-label-lg text-text-primary">{title}</Heading>
         <ChevronDown
