@@ -4,7 +4,6 @@ import { ShopByCup } from "@/components/home/ShopByCup";
 import { ValueStrip } from "@/components/home/ValueStrip";
 
 
-
 const categories = [
   {
     title: "سوتین تک",
