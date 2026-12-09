@@ -37,10 +37,11 @@ const linkGroups: LinkGroup[] = [
   {
     title: "راهنمای خرید",
     links: [
-      { title: "راهنمای سایز", href: "/size-guide" },
+      { title: "راهنمای خرید سوتین", href: "/size-guide" },
       { title: "شرایط بازگشت کالا", href: "/return-policy" },
       { title: "سوالات متداول", href: "/faq" },
       { title: "قوانین و مقررات", href: "/terms" },
+      { title: "حریم خصوصی", href: "/privacy" },
     ],
   },
   {
@@ -54,10 +55,8 @@ const linkGroups: LinkGroup[] = [
   {
     title: "حساب کاربری",
     links: [
-      { title: "سفارش‌های من", href: "/dashboard/orders" },
-      { title: "اطلاعات حساب", href: "/dashboard/profile" },
-      { title: "آدرس‌ها", href: "/dashboard/addresses" },
-      { title: "علاقه‌مندی‌ها", href: "/dashboard/wishlist" },
+      { title: "ورود یا ثبت‌نام", href: "/login" },
+      { title: "سبد خرید", href: "/cart" },
     ],
   },
 ];
