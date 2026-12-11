@@ -18,7 +18,7 @@ import type { ProductColor, ProductSize } from "@/data/product-detail";
 import { cartStore } from "@/lib/cart-store";
 import type { CartProduct } from "@/lib/cart-store";
 import { formatNumber, formatPrice } from "@/lib/format";
-import { useCart } from "@/lib/use-cart";
+import { useCartStore } from "@/store/cart";
 
 // mock cart api (replace with real endpoint later)
 const mockUpdateCart = (variantKey: string, qty: number) =>
@@ -38,7 +38,9 @@ export function ProductPurchase({
   maxQty,
 }: ProductPurchaseProps) {
   const router = useRouter();
-  const { items } = useCart();
+
+  const { items, addItem, increaseQuantity, decreaseQuantity, removeItem } =
+    useCartStore();
 
   const [colorId, setColorId] = useState<string>(
     colors.find((c) => c.inStock)?.id ?? "",
@@ -50,39 +52,49 @@ export function ProductPurchase({
 
   // quantity in cart per variant (color + size), 0 = not in cart
   const variantKey = `${product.productId}-${colorId}-${size}`;
-  const qty = items.find((item) => item.key === variantKey)?.qty ?? 0;
   const selectedColor = colors.find((c) => c.id === colorId);
+  const qty =
+    items.find((item) => item.variantId === variantKey)?.quantity ?? 0;
   const canBuy = Boolean(colorId && size);
 
-  const updateQty = async (next: number) => {
-    if (pending || next < 0 || next > maxQty) return;
+  const HandleAddToCart = () => {
+    if (!canBuy) return;
 
-    setPending(true);
-    try {
-      await mockUpdateCart(variantKey, next);
-      cartStore.setQty(
-        {
-          ...product,
-          key: variantKey,
-          colorId,
-          colorName: selectedColor?.name ?? "",
-          size,
-          maxQty,
+    const added = addItem(
+      variantKey,
+      1,
+      maxQty,
+      product.image,
+      String(product.price),
+    );
+
+    if (added) {
+      toast.success("به سبد خرید اضافه شد", {
+        action: {
+          label: "مشاهده سبد",
+          onClick: () => router.push("/cart"),
         },
-        next,
-      );
+      });
+    } else {
+      toast.error("موجودی کافی نیست");
+    }
+  };
 
-      if (qty === 0) {
-        toast.success("به سبد خرید اضافه شد", {
-          action: { label: "مشاهده سبد", onClick: () => router.push("/cart") },
-        });
-      } else if (next === 0) {
-        toast("از سبد خرید حذف شد");
-      }
-    } catch {
-      toast.error("خطایی پیش آمد، دوباره تلاش کنید");
-    } finally {
-      setPending(false);
+  const HandleIncreaseQuantity = () => {
+    const increased = increaseQuantity(variantKey, maxQty);
+
+    if (!increased) {
+      toast.error("موجودی کافی نیست");
+    }
+  };
+
+  const HandleDecreaseQuantity = () => {
+    if (qty <= 0) return;
+
+    decreaseQuantity(variantKey);
+
+    if (qty === 1) {
+      toast("از سبد خرید حذف شد");
     }
   };
 
@@ -179,23 +191,21 @@ export function ProductPurchase({
             <Button
               type="button"
               className="h-12"
-              loading={pending}
-              disabled={!canBuy}
-              onClick={() => updateQty(1)}
+              disabled={!canBuy || maxQty <= 0}
+              onClick={HandleAddToCart}
             >
-              {pending ? null : <ShoppingCart size={18} strokeWidth={1.75} />}
+              <ShoppingCart size={18} />
               افزودن به سبد خرید
             </Button>
           ) : (
             <div className="flex h-12 items-center justify-between rounded-md border border-primary bg-surface-card">
               <button
                 type="button"
-                onClick={() => updateQty(qty + 1)}
-                disabled={pending || qty >= maxQty}
+                onClick={HandleIncreaseQuantity}
+                disabled={qty >= maxQty}
                 aria-label="افزودن یک عدد"
-                className="flex size-12 items-center justify-center text-primary transition-colors duration-state-change cursor-pointer disabled:cursor-not-allowed disabled:text-text-muted"
               >
-                <Plus size={18} strokeWidth={1.75} />
+                <Plus size={18} />
               </button>
 
               <div className="text-center leading-tight" aria-live="polite">
@@ -216,16 +226,10 @@ export function ProductPurchase({
 
               <button
                 type="button"
-                onClick={() => updateQty(qty - 1)}
-                disabled={pending}
+                onClick={HandleDecreaseQuantity}
                 aria-label={qty === 1 ? "حذف از سبد خرید" : "کم کردن یک عدد"}
-                className="flex size-12 items-center justify-center text-primary transition-colors duration-state-change cursor-pointer disabled:cursor-not-allowed disabled:text-text-muted"
               >
-                {qty === 1 ? (
-                  <Trash2 size={18} strokeWidth={1.75} />
-                ) : (
-                  <Minus size={18} strokeWidth={1.75} />
-                )}
+                {qty === 1 ? <Trash2 size={18} /> : <Minus size={18} />}
               </button>
             </div>
           )}
