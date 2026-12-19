@@ -70,6 +70,7 @@ export const useCartStore = create<CartStore>()(
                 quantity: Math.min(quantity, stock),
                 image,
                 price,
+                stock,
               },
             ],
           };
