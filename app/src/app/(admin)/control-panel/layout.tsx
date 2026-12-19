@@ -12,11 +12,15 @@ export const metadata: Metadata = {
 export default function AdminLayout({ children }: { children: ReactNode }) {
   // TODO(auth): check the session on the server, only ADMIN can see this layout
   return (
-    <div className="min-h-dvh bg-surface-canvas lg:flex">
-      <AdminSidebar />
+    <div className="min-h-dvh bg-surface-canvas lg:flex ">
+      <div className="print:hidden">
+        <AdminSidebar />
+      </div>
 
       <div className="min-w-0 flex-1">
-        <AdminMobileMenu />
+        <div className="print:hidden">
+          <AdminMobileMenu />
+        </div>
         <main className="mx-auto w-full max-w-6xl p-4 lg:p-8">{children}</main>
       </div>
     </div>
