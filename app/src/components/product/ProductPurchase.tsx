@@ -64,7 +64,7 @@ export function ProductPurchase({
       variantKey,
       1,
       maxQty,
-      product.image,
+      product.img,
       String(product.price),
     );
 

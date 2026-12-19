@@ -1,11 +1,12 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 
-interface CartItem {
+export interface CartItem {
   variantId: string;
   quantity: number;
   image: string;
   price: string;
+  stock: number;
 }
 
 interface CartStore {
